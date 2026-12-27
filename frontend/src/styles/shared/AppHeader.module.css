@@ -1,0 +1,42 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 0.875rem clamp(1.25rem, 5vw, 3.5rem);
+  border-bottom: var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  font-size: var(--size-text-meta);
+}
+
+.link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px dashed var(--color-text-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
