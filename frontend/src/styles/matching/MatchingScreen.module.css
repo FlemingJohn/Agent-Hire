@@ -1,0 +1,42 @@
+.post {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  border: var(--line);
+}
+
+.postLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
+
+.postMeta {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.posts {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bar {
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--color-strong);
+  transition: width 0.4s;
+}
+
+.roleHeading {
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
