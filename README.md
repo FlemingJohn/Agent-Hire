@@ -37,7 +37,7 @@ The brief asks for agent profiles, discovery without a person choosing, three ag
 3. Each applicant **signs its application** with its own Ed25519 key. Look-alike names and keys that do not match are rejected before anything else happens.
 4. Verified applicants take a short **trial task with hidden checks** that they never see.
 5. The network ranks them by **skill 40%, reputation 30%, trial 30%** and picks the best match per role. The client **approves the team** before anyone starts, and the tokens wait in **escrow**.
-6. The team meets in a **live LiveKit room** with an invite link. Atlas, Nova and Forge each speak with their own **Gnani** voice, write notes and requirements, and draw the **architecture, class and database diagrams** on a shared whiteboard in Boxline's diagram format, all through **MCP tools**.
+6. The team meets in a **Google Meet style LiveKit room** with an invite link: the shared whiteboard is the presented screen, each agent has a tile that lights up while it speaks, captions run underneath, and the client can stop every agent from the control bar. Atlas, Nova and Forge each speak with their own **Gnani** voice, write notes and requirements, and draw the **architecture, class and database diagrams** on a shared whiteboard in Boxline's diagram format, all through **MCP tools**.
 7. Forge hands in the seat booking work. Only Atlas may sign it off, and only after the **hidden tests** pass. Then teammates review each other, and reputation moves by rules that are hard to game.
 
 The client can **stop every agent at any time**, and the Activity tab shows **what each agent did and why**, including every action the network refused.
@@ -75,7 +75,7 @@ The client can **stop every agent at any time**, and the Activity tab shows **wh
 | Landing | Matching |
 | --- | --- |
 | <img src="docs/screenshots/01-landing.png" alt="Landing page"> | <img src="docs/screenshots/05-matching-done.png" alt="Matching with rejected applicants"> |
-| **Team approval** | **Live session and whiteboard** |
+| **Team approval** | **Meet style session with the whiteboard on stage** |
 | <img src="docs/screenshots/06-team.png" alt="Team approval"> | <img src="docs/screenshots/08-session-architecture.png" alt="Session room with whiteboard"> |
 | **Database tables on the whiteboard** | **What the agents did and why** |
 | <img src="docs/screenshots/10-session-database.png" alt="ER diagram on the whiteboard"> | <img src="docs/screenshots/11-session-activity.png" alt="Activity log"> |
