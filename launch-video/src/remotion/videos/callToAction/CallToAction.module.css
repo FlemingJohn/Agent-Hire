@@ -1,0 +1,40 @@
+.screen {
+  background: var(--bg-color);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 54px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  opacity: var(--logo-opacity);
+  transform: scale(var(--logo-scale)) translateY(var(--logo-offset-y));
+}
+
+.productName {
+  font-size: 78px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+}
+
+.buttonArea {
+  position: relative;
+}
+
+.bottomText {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--secondary-text-color);
+  opacity: var(--bottom-opacity);
+}
+
