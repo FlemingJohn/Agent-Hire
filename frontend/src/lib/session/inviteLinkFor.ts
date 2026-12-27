@@ -1,0 +1,4 @@
+export function inviteLinkFor(inviteCode: string): string {
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  return `${origin}/join/${inviteCode}`;
+}
