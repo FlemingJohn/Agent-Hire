@@ -1,0 +1,29 @@
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--line);
+  background: var(--color-soft);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+  font-weight: 600;
+}
+
+.filled {
+  composes: mark;
+  border-color: var(--color-strong);
+  background: var(--color-strong);
+  color: var(--color-on-strong);
+}
+
+.pulsing {
+  composes: mark;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
