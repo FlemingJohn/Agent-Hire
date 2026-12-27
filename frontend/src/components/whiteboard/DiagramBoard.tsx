@@ -13,12 +13,12 @@ import type { DiagramBoardProps } from "@/types/components/DiagramBoardProps";
 const itemTypes = { item: BoardItemCard };
 const connectionTypes = { line: BoardConnectionLine };
 
-export function DiagramBoard({ diagram, waitingText }: DiagramBoardProps) {
-  if (!diagram) return <div className={styles.empty}>{waitingText}</div>;
+export function DiagramBoard({ diagram, waitingText, isLarge = false }: DiagramBoardProps) {
+  if (!diagram) return <div className={isLarge ? styles.largeEmpty : styles.empty}>{waitingText}</div>;
 
   return (
-    <div>
-      <div className={styles.board}>
+    <div className={isLarge ? styles.largeFrame : undefined}>
+      <div className={isLarge ? styles.largeBoard : styles.board}>
         <ReactFlowProvider>
           <ReactFlow
             key={`${diagram.view}-${diagram.file.items.length}-${diagram.checked_by}`}
