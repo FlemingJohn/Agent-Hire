@@ -1,0 +1,43 @@
+.room {
+  --meeting-background: #202124;
+  --meeting-tile: #3c4043;
+  --meeting-tile-deep: #2d2e31;
+  --meeting-text: #e8eaed;
+  --meeting-text-secondary: #9aa0a6;
+  --meeting-accent: #8ab4f8;
+  --meeting-speaking: #34a853;
+  --meeting-danger: #ea4335;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: var(--meeting-background);
+  color: var(--meeting-text);
+  overflow: hidden;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: 0 var(--space-4) var(--space-2);
+}
+
+.problem {
+  padding: var(--space-2) var(--space-4);
+  color: #f28b82;
+  font-size: var(--size-text-meta);
+}
+
+@media (max-width: 56rem) {
+  .room {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
