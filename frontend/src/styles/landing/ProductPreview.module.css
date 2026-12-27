@@ -1,0 +1,171 @@
+.preview {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.window {
+  fill: var(--color-surface);
+  stroke: var(--color-rule);
+}
+
+.hairline {
+  fill: none;
+  stroke: var(--color-rule);
+}
+
+.dot,
+.address,
+.line {
+  fill: var(--color-rule);
+}
+
+.strongLine,
+.button {
+  fill: var(--color-strong);
+}
+
+.buttonText {
+  fill: var(--color-on-strong);
+}
+
+.dropZone {
+  fill: var(--color-soft);
+  stroke: var(--color-text-secondary);
+  stroke-dasharray: 4 4;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.box {
+  fill: var(--color-surface);
+  stroke: var(--color-rule);
+}
+
+.boxOn {
+  fill: var(--color-strong);
+}
+
+.boxPulse {
+  composes: box;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.track {
+  fill: var(--color-rule);
+}
+
+.fill {
+  fill: var(--color-strong);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: grow 9s linear infinite;
+}
+
+.avatar {
+  fill: var(--color-soft);
+  stroke: var(--color-rule);
+}
+
+.picture text {
+  fill: var(--color-text);
+  font: 600 13px var(--font-body);
+}
+
+.initials {
+  text-anchor: middle;
+  font-size: 11px;
+}
+
+.score {
+  text-anchor: end;
+  font-size: 16px;
+}
+
+.frameOne {
+  animation: frameOne 9s infinite;
+}
+
+.frameTwo {
+  opacity: 0;
+  animation: frameTwo 9s infinite;
+}
+
+.frameThree {
+  opacity: 0;
+  animation: frameThree 9s infinite;
+}
+
+.captions {
+  display: flex;
+  gap: 1.125rem;
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
+
+.captionOne {
+  animation: captionOne 9s infinite;
+}
+
+.captionTwo {
+  animation: captionTwo 9s infinite;
+}
+
+.captionThree {
+  animation: captionThree 9s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes grow {
+  0%, 34% { transform: scaleX(0); }
+  62%, 100% { transform: scaleX(1); }
+}
+
+@keyframes frameOne {
+  0%, 30% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+@keyframes frameTwo {
+  0%, 32% { opacity: 0; }
+  36%, 63% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes frameThree {
+  0%, 65% { opacity: 0; }
+  69%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes captionOne {
+  0%, 32% { color: var(--color-text); }
+  34%, 100% { color: var(--color-text-secondary); }
+}
+
+@keyframes captionTwo {
+  0%, 33% { color: var(--color-text-secondary); }
+  35%, 65% { color: var(--color-text); }
+  67%, 100% { color: var(--color-text-secondary); }
+}
+
+@keyframes captionThree {
+  0%, 66% { color: var(--color-text-secondary); }
+  68%, 99% { color: var(--color-text); }
+}
