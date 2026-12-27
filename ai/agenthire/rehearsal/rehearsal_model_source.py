@@ -8,6 +8,9 @@ from agenthire.rehearsal.scripted_chat_model import ScriptedChatModel
 
 
 class RehearsalModelSource:
+    def __init__(self, speaking_pause_seconds: float = 0):
+        self.speaking_pause_seconds = speaking_pause_seconds
+
     def model_for(self, agent_id: str, task_name: str) -> BaseChatModel:
         if task_name == "read_brief":
             script = rehearsal_brief_reading()
@@ -16,5 +19,5 @@ class RehearsalModelSource:
         elif task_name == "answer_client":
             script = [AIMessage(content="Thanks, I have noted that for the team.")]
         else:
-            script = rehearsal_kickoff_turns(task_name)
+            return ScriptedChatModel(messages=iter(rehearsal_kickoff_turns(task_name)), pause_seconds=self.speaking_pause_seconds)
         return ScriptedChatModel(messages=iter(script))
