@@ -1,0 +1,50 @@
+.screen {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 7vh, 4.5rem) 1.25rem 2.5rem;
+}
+
+.wide {
+  composes: screen;
+  max-width: var(--wide-width);
+}
+
+.heading {
+  font-size: var(--size-text-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subheading {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.problem {
+  color: var(--color-warning);
+  font-size: var(--size-text-meta);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
