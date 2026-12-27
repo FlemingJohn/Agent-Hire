@@ -1,0 +1,25 @@
+.board {
+  --xy-background-color: var(--color-surface);
+  --xy-background-pattern-dots-color: var(--color-rule);
+  --xy-attribution-background-color: transparent;
+  --xy-edge-stroke: var(--color-text);
+  --xy-edge-stroke-width: 1.2;
+
+  height: 20rem;
+  border: var(--line);
+}
+
+.caption {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 20rem;
+  border: 1px dashed var(--color-rule);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
