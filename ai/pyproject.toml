@@ -1,0 +1,36 @@
+[project]
+name = "agenthire"
+version = "0.1.0"
+description = "AgentHire agent network: identity, discovery, trust, hiring and kickoff graphs, MCP tools and voice agents"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.12",
+  "cryptography>=46",
+  "langgraph>=1.3",
+  "langchain>=1.7",
+  "langchain-openai>=1.8",
+  "langchain-mcp-adapters>=0.3",
+  "mcp>=1.30",
+  "livekit>=1.3",
+  "livekit-api>=2.1",
+  "livekit-agents>=1.9",
+  "livekit-plugins-gnani>=1.9",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9", "pytest-asyncio>=1.3"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agenthire*"]
+
+[tool.setuptools.package-data]
+agenthire = ["prompts/**/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
