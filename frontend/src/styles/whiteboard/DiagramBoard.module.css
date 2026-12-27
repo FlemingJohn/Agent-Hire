@@ -23,3 +23,23 @@
   color: var(--color-text-secondary);
   font-size: var(--size-text-meta);
 }
+
+.largeFrame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 22rem;
+}
+
+.largeBoard {
+  composes: board;
+  flex: 1;
+  height: auto;
+}
+
+.largeEmpty {
+  composes: empty;
+  flex: 1;
+  height: auto;
+  min-height: 22rem;
+}
