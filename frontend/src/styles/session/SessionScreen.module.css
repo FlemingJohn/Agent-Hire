@@ -1,0 +1,224 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--line);
+}
+
+.inviteCode {
+  font: var(--size-text-meta) var(--font-code);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.tiles {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem;
+  border: var(--line);
+}
+
+.speaking {
+  composes: tile;
+  border-color: var(--color-strong);
+}
+
+.tileName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.tileState {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
+
+.speaking .tileState {
+  color: var(--color-text);
+}
+
+.stopped .tile {
+  opacity: 0.5;
+}
+
+.transcript {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  border-top: var(--line);
+  list-style: none;
+}
+
+.turn {
+  padding: var(--space-2) 0;
+  border-bottom: var(--line);
+  font-size: var(--size-text-meta);
+  animation: appear 0.4s;
+}
+
+.turnSpeaker {
+  font-weight: 500;
+}
+
+.turnText {
+  color: var(--color-text-secondary);
+}
+
+.screenFrame {
+  border: var(--line);
+}
+
+.screenTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--line);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-small);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.125rem;
+  overflow-x: auto;
+}
+
+.tab {
+  min-height: 2.25rem;
+  padding: var(--space-2) 0.625rem;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chosenTab {
+  composes: tab;
+  border-bottom-color: var(--color-strong);
+  color: var(--color-text);
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-image: radial-gradient(var(--color-rule) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.pane {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  padding: var(--space-3);
+  border: var(--line);
+  background: var(--color-surface);
+}
+
+.widePane {
+  composes: pane;
+  grid-column: 1 / -1;
+}
+
+.paneTitle {
+  font-size: var(--size-text-small);
+  font-weight: 600;
+}
+
+.paneList {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding-left: 1.125rem;
+  font-size: var(--size-text-meta);
+}
+
+.paneEmpty {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.passed {
+  color: var(--color-good);
+}
+
+.failed {
+  color: var(--color-warning);
+}
+
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.activity {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-text-meta);
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  padding: 0.375rem 0;
+  border-bottom: var(--line);
+}
+
+.activityAgent {
+  font-weight: 500;
+}
+
+.activityReason {
+  color: var(--color-text-secondary);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .layout,
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .widePane {
+    grid-column: auto;
+  }
+}
