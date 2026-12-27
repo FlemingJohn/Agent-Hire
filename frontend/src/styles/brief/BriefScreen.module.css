@@ -1,0 +1,61 @@
+.field {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.input,
+.textArea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: var(--line);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-text-body);
+}
+
+.input:focus,
+.textArea:focus {
+  border-color: var(--color-text-secondary);
+  outline: none;
+}
+
+.textArea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.dropZone {
+  display: grid;
+  place-items: center;
+  gap: 0.375rem;
+  padding: 2rem 1.25rem;
+  border: 1px dashed var(--color-text-secondary);
+  color: var(--color-text);
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropZone:hover {
+  background: var(--color-soft);
+}
+
+.dragging {
+  composes: dropZone;
+  background: var(--color-soft);
+}
+
+.dropLabel {
+  font-weight: 500;
+}
+
+.dropHint {
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.hiddenInput {
+  display: none;
+}
