@@ -1,22 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { ActivityPane } from "@/components/session/ActivityPane";
-import { AgentTiles } from "@/components/session/AgentTiles";
-import { InviteBar } from "@/components/session/InviteBar";
-import { VoiceRoom } from "@/components/session/VoiceRoom";
-import { Whiteboard } from "@/components/session/Whiteboard";
-import { AppHeader } from "@/components/shared/AppHeader";
-import { Button } from "@/components/shared/Button";
+import { CaptionBar } from "@/components/meeting/CaptionBar";
+import { ControlBar } from "@/components/meeting/ControlBar";
+import { MeetingStage } from "@/components/meeting/MeetingStage";
+import { MeetingTopBar } from "@/components/meeting/MeetingTopBar";
+import { ParticipantStrip } from "@/components/meeting/ParticipantStrip";
+import { SidePanel } from "@/components/meeting/SidePanel";
+import { VoiceConnection } from "@/components/meeting/VoiceConnection";
 import { useActivity } from "@/hooks/useActivity";
 import { useHiringProgress } from "@/hooks/useHiringProgress";
 import { useSessionJoin } from "@/hooks/useSessionJoin";
 import { useSessionView } from "@/hooks/useSessionView";
 import { useStopSwitch } from "@/hooks/useStopSwitch";
-import screen from "@/styles/shared/Screen.module.css";
-import styles from "@/styles/session/SessionScreen.module.css";
+import styles from "@/styles/meeting/MeetingRoom.module.css";
 import type { SessionScreenProps } from "@/types/components/SessionScreenProps";
-import type { SessionPanel } from "@/types/session/SessionPanel";
+import type { SidePanelKind } from "@/types/meeting/SidePanelKind";
 
 export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
   const { join, problem } = useSessionJoin(projectId, inviteCode);
@@ -24,43 +23,42 @@ export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
   const { value: progress } = useHiringProgress(projectId);
   const { value: activity } = useActivity(projectId);
   const stopSwitch = useStopSwitch(projectId);
-  const [panel, setPanel] = useState<SessionPanel>("whiteboard");
-  const speaker = progress?.team.find((member) => member.agent_id === view?.speaking_agent_id);
+  const [areCaptionsShown, setAreCaptionsShown] = useState(true);
+  const [sidePanel, setSidePanel] = useState<SidePanelKind>("none");
+  const team = progress?.team ?? [];
+
+  if (!view) {
+    return (
+      <main className={styles.room}>
+        <p className={styles.problem}>{problem || "Joining the meeting"}</p>
+      </main>
+    );
+  }
 
   return (
-    <>
-      <AppHeader currentStep="session" />
-      <main className={screen.wide}>
-        <div className={styles.top}>
-          <div>
-            <h1 className={screen.heading}>Kickoff session</h1>
-            <p className={screen.subheading}>
-              {view?.project_name ?? "Loading"} · {progress?.team.length ?? 0} agents {view?.finished ? "finished" : "live"}
-            </p>
-          </div>
-          <Button variant="primary" isDisabled={!view || view.finished || stopSwitch.isBusy} onClick={() => view && stopSwitch.toggle(view.stopped)}>
-            {view?.stopped ? "Resume session" : "Stop session"}
-          </Button>
+    <VoiceConnection join={join}>
+      <main className={styles.room}>
+        <MeetingTopBar view={view} />
+        <div className={styles.body}>
+          <MeetingStage view={view} isPanelOpen={sidePanel !== "none"} />
+          {sidePanel === "none" && <ParticipantStrip team={team} speakingAgentId={view.speaking_agent_id} isStopped={view.stopped} />}
+          <SidePanel kind={sidePanel} view={view} team={team} activity={activity ?? []} onClose={() => setSidePanel("none")} />
         </div>
-        {view && <InviteBar inviteCode={view.invite_code} isStopped={view.stopped} />}
-        <VoiceRoom join={join} />
-        {problem && <p className={screen.problem}>{problem}</p>}
-        {view && (
-          <div className={styles.layout}>
-            <AgentTiles team={progress?.team ?? []} view={view} />
-            <div className={styles.screenFrame}>
-              <div className={styles.screenTop}>
-                <span>{speaker ? `${speaker.name} is speaking` : view.finished ? "Meeting finished" : "Shared whiteboard"}</span>
-                <div className={styles.tabs}>
-                  <button type="button" className={panel === "whiteboard" ? styles.chosenTab : styles.tab} onClick={() => setPanel("whiteboard")}>Whiteboard</button>
-                  <button type="button" className={panel === "activity" ? styles.chosenTab : styles.tab} onClick={() => setPanel("activity")}>Activity</button>
-                </div>
-              </div>
-              {panel === "whiteboard" ? <Whiteboard view={view} /> : <ActivityPane records={activity ?? []} />}
-            </div>
-          </div>
-        )}
+        <div>
+          <CaptionBar latestTurn={view.turns.at(-1)} isShown={areCaptionsShown} />
+          <ControlBar
+            view={view}
+            isVoiceEnabled={Boolean(join?.voice_enabled)}
+            areCaptionsShown={areCaptionsShown}
+            sidePanel={sidePanel}
+            isStopBusy={stopSwitch.isBusy}
+            onToggleCaptions={() => setAreCaptionsShown(!areCaptionsShown)}
+            onToggleStop={() => stopSwitch.toggle(view.stopped)}
+            onChooseSidePanel={setSidePanel}
+          />
+        </div>
+        {problem && <p className={styles.problem}>{problem}</p>}
       </main>
-    </>
+    </VoiceConnection>
   );
 }
