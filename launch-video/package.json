@@ -1,0 +1,31 @@
+{
+  "name": "agenthire-launch-video",
+  "version": "0.1.0",
+  "description": "AgentHire launch video built with Remotion on the velo-motions scenes.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/remotion/index.ts",
+    "voiceover": "tsx scripts/generateVoiceover.ts",
+    "render": "remotion render src/remotion/index.ts FullVideo out/agenthire-launch.mp4",
+    "stills": "tsx scripts/renderStills.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/renderer": "4.0.551",
+    "@remotion/bundler": "4.0.551",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
