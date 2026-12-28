@@ -19,10 +19,10 @@ export function MeetingTopBar({ view }: MeetingTopBarProps) {
         Kickoff · {view.project_name}
       </div>
       <div className={styles.chips}>
-        {status?.rehearsal && <span className={styles.chip}>Rehearsal: scripted replies, no AI calls</span>}
-        <span className={styles.chip}>{status?.voice_enabled ? "Voice on · LiveKit and Gnani" : "Voice off · add LiveKit and Gnani keys"}</span>
+        {status?.rehearsal && <span className={`${styles.chip} ${styles.quietChip}`}>Practice mode: scripted replies, no AI</span>}
+        <span className={`${styles.chip} ${styles.quietChip}`}>{status?.voice_enabled ? "Voice on" : "Voice off, captions only"}</span>
         <button type="button" className={styles.chipButton} onClick={copy}>
-          {isCopied ? "Invite link copied" : `Copy invite link · ${view.invite_code}`}
+          {isCopied ? "Invite link copied" : "Copy invite link"}
         </button>
       </div>
     </div>
