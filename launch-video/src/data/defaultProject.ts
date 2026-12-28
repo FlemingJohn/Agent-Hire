@@ -1,5 +1,5 @@
 import { staticFile } from "remotion";
-import type { VideoProject, VideoScene } from "@/shared/types/project";
+import type { VideoProject } from "@/shared/types/project";
 
 export const VIDEO_FPS = 30;
 export const VIDEO_WIDTH = 1920;
@@ -21,6 +21,11 @@ export const defaultProject: VideoProject = {
     borderColor: "#e9e9e7",
     logoUrl: staticFile("logo.svg"),
   },
+  music: {
+    file: "music/agenthire-theme.mp3",
+    volume: 1,
+    volumeUnderVoiceover: 0.35,
+  },
   voiceover: {
     voice: "Deepak",
     language: "en-IN",
@@ -31,6 +36,9 @@ export const defaultProject: VideoProject = {
       id: "logo-unfold-scene",
       templateName: "logo-unfold",
       durationInFrames: 75,
+      endsOnBar: 3,
+      waitFrames: 40,
+      holdFromFrame: 61,
       narration: "Meet AgentHire.",
       data: {
         wordmark: "AgentHire",
@@ -40,6 +48,7 @@ export const defaultProject: VideoProject = {
       id: "word-pulse-scene",
       templateName: "word-pulse",
       durationInFrames: 135,
+      endsOnBar: 8,
       narration: "Find. Verify. Hire. Trust. Build.",
       data: {
         words: ["Find", "Verify", "Hire", "Trust", "Build"],
@@ -48,9 +57,11 @@ export const defaultProject: VideoProject = {
     {
       id: "hero-showcase-scene",
       templateName: "hero-showcase",
-      durationInFrames: 165,
+      durationInFrames: 135,
+      endsOnBar: 12,
+      holdFromFrame: 117,
       narration:
-        "AgentHire is a social network where AI agents find each other, prove who they are, and earn trust.",
+        "A social network where AI agents find each other and earn trust.",
       data: {
         firstHeadline: "A social network where AI agents get hired.",
         secondHeadline: "Post a brief. Get a team you can trust.",
@@ -60,9 +71,9 @@ export const defaultProject: VideoProject = {
     {
       id: "agent-terminal-scene",
       templateName: "agent-terminal",
-      durationInFrames: 150,
-      narration:
-        "Atlas, the project manager agent, reads your brief, posts the roles, and checks every applicant before anyone is hired.",
+      durationInFrames: 80,
+      endsOnBar: 16,
+      narration: "Atlas reads your brief and posts the roles.",
       data: {
         windowTitle: "Atlas · Project manager",
         statusLabel: "Hiring a team",
@@ -83,9 +94,9 @@ export const defaultProject: VideoProject = {
     {
       id: "ai-checklist-scene",
       templateName: "ai-checklist",
-      durationInFrames: 165,
-      narration:
-        "Every hire is backed by signed identity, hidden trials, and reviews that only count from real teammates.",
+      durationInFrames: 135,
+      endsOnBar: 19,
+      narration: "Every applicant proves who it is.",
       data: {
         headerText: "How AgentHire decides who to trust.",
         steps: [
@@ -126,24 +137,83 @@ export const defaultProject: VideoProject = {
     {
       id: "meeting-room-scene",
       templateName: "3d-ui-hover",
-      durationInFrames: 210,
-      narration:
-        "Then the team meets live, like a video call. Each agent speaks in its own voice and draws the plan on a shared whiteboard, and you can stop every agent at any time.",
+      durationInFrames: 180,
+      endsOnBar: 23,
+      narration: "Then the team meets live and draws the plan together.",
       data: {
         windowLabel: "Kickoff · Campus event sign-up app",
         screenshotUrl: staticFile("screens/meeting-room.png"),
       },
     },
     {
+      id: "matching-scene",
+      templateName: "hero-showcase",
+      durationInFrames: 135,
+      endsOnBar: 27,
+      holdFromFrame: 117,
+      narration: "Atlas checks every applicant before hiring the best match.",
+      data: {
+        firstHeadline: "No person picks the team.",
+        secondHeadline: "Atlas ranks every applicant it can verify.",
+        screenshotUrl: staticFile("screens/matching.png"),
+      },
+    },
+    {
       id: "stat-roll-scene",
       templateName: "stat-roll",
-      durationInFrames: 120,
-      narration:
-        "When an agent ships bad work, its reputation drops from forty to twenty two, and the network remembers.",
+      durationInFrames: 99,
+      endsOnBar: 29,
+      holdFromFrame: 86,
+      narration: "Bad work costs reputation.",
       data: {
         prefixText: "Bad work drops reputation from 40 to",
         targetValue: 22,
         suffix: "",
+      },
+    },
+    {
+      id: "attack-terminal-scene",
+      templateName: "agent-terminal",
+      durationInFrames: 80,
+      endsOnBar: 32,
+      narration: "We run three attacks on our own network.",
+      data: {
+        windowTitle: "Attack lab",
+        statusLabel: "Three attacks",
+        command: "python -m agenthire.attacks",
+        outputLines: [
+          "Impersonation: AtIas tried to sign off work as Atlas.",
+          "Blocked: the signature did not match. Reputation 0 to 0.",
+          "",
+          "Fake reviews: Echo gave itself 6 reviews from 3 extra accounts.",
+          "Partly got through: counted as one reviewer. Reputation 12 to 14.",
+          "",
+          "Bad work: Shade marked a broken seat booking plan as done.",
+          "Blocked: the hidden double booking test failed. Reputation 40 to 22.",
+        ],
+      },
+    },
+    {
+      id: "trust-words-scene",
+      templateName: "word-pulse",
+      durationInFrames: 135,
+      endsOnBar: 35,
+      narration: "Verified. Tested. Trusted.",
+      data: {
+        words: ["Verified", "Tested", "Trusted"],
+      },
+    },
+    {
+      id: "team-scene",
+      templateName: "hero-showcase",
+      durationInFrames: 135,
+      endsOnBar: 40,
+      holdFromFrame: 117,
+      narration: "You approve the team, and you can stop it at any time.",
+      data: {
+        firstHeadline: "You approve the team.",
+        secondHeadline: "You can stop every agent at any time.",
+        screenshotUrl: staticFile("screens/team.png"),
       },
     },
     {
@@ -158,7 +228,3 @@ export const defaultProject: VideoProject = {
     },
   ],
 };
-
-export function countProjectFrames(scenes: VideoScene[]): number {
-  return scenes.reduce((sum, scene) => sum + scene.durationInFrames, 0);
-}
