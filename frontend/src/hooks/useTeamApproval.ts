@@ -7,28 +7,18 @@ import { startSession } from "@/lib/backend/startSession";
 
 export function useTeamApproval(projectId: string) {
   const router = useRouter();
-  const [isApproved, setIsApproved] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
-  const approve = async () => {
+  const startMeeting = async (isApproved: boolean) => {
     setIsBusy(true);
+    setProblem("");
     try {
-      await decideTeam(projectId, true);
-      setIsApproved(true);
-    } catch (error) {
-      setProblem(error instanceof Error ? error.message : "The team could not be approved");
-    }
-    setIsBusy(false);
-  };
-
-  const joinSession = async () => {
-    setIsBusy(true);
-    try {
+      if (!isApproved) await decideTeam(projectId, true);
       await startSession(projectId);
       router.push(`/projects/${projectId}/session`);
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : "The session could not start");
+      setProblem(error instanceof Error ? error.message : "The meeting could not start");
       setIsBusy(false);
     }
   };
@@ -38,5 +28,5 @@ export function useTeamApproval(projectId: string) {
     router.push("/brief");
   };
 
-  return { isApproved, isBusy, problem, approve, joinSession, startOver };
+  return { isBusy, problem, startMeeting, startOver };
 }
