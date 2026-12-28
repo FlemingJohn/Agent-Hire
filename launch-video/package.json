@@ -7,6 +7,7 @@
   "scripts": {
     "studio": "remotion studio src/remotion/index.ts",
     "voiceover": "tsx scripts/generateVoiceover.ts",
+    "voiceover:explainers": "tsx scripts/generateExplainerVoiceover.ts",
     "render": "remotion render src/remotion/index.ts FullVideo out/agenthire-launch.mp4",
     "stills": "tsx scripts/renderStills.ts",
     "typecheck": "tsc --noEmit"
@@ -14,14 +15,16 @@
   "dependencies": {
     "@remotion/cli": "4.0.551",
     "@remotion/media-utils": "4.0.551",
+    "@remotion/transitions": "^4.0.551",
+    "lucide-react": "^0.468.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@remotion/renderer": "4.0.551",
     "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
