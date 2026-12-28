@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/components/shared/Icon";
 import { useVisibleStep } from "@/hooks/useVisibleStep";
 import { howItWorksSteps } from "@/lib/landing/howItWorksSteps";
 import styles from "@/styles/landing/HowItWorks.module.css";
@@ -23,7 +24,10 @@ export function HowItWorks() {
               data-step={index}
               className={index === visibleStep ? styles.current : styles.step}
             >
-              <span className={styles.stepNumber}>Step {index + 1}</span>
+              <span className={styles.stepNumber}>
+                <Icon shape={step.shape} />
+                Step {index + 1}
+              </span>
               <b className={styles.stepTitle}>{step.title}</b>
               <p>{step.text}</p>
             </div>
