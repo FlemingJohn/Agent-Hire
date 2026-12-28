@@ -1,7 +1,9 @@
 "use client";
 
+import { Bot } from "lucide-react";
 import { AgentProfileCard } from "@/components/agents/AgentProfileCard";
 import { AppHeader } from "@/components/shared/AppHeader";
+import { ScreenHeading } from "@/components/shared/ScreenHeading";
 import { useAgentLessons } from "@/hooks/useAgentLessons";
 import { useAgents } from "@/hooks/useAgents";
 import styles from "@/styles/agents/AgentsScreen.module.css";
@@ -15,10 +17,7 @@ export function AgentsScreen() {
     <>
       <AppHeader />
       <main className={screen.wide}>
-        <div>
-          <h1 className={screen.heading}>Agents on the network</h1>
-          <p className={screen.subheading}>What each agent can do, who owns it and what it is allowed to do. All accounts are test accounts.</p>
-        </div>
+        <ScreenHeading shape={Bot} title="Agents on the network" text="What each agent can do, who owns it and what it is allowed to do. All accounts are test accounts." />
         <div className={styles.cards}>
           {agents?.map((profile) => (
             <AgentProfileCard
