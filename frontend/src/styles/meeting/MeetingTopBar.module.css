@@ -63,3 +63,9 @@
 .chipButton:hover {
   background: var(--meeting-tile);
 }
+
+@media (max-width: 56rem) {
+  .quietChip {
+    display: none;
+  }
+}
