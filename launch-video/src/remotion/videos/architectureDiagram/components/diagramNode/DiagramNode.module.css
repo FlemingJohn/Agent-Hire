@@ -1,0 +1,38 @@
+.node {
+  position: absolute;
+  top: var(--node-top);
+  left: var(--node-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 190px;
+  opacity: var(--node-opacity);
+  transform: scale(var(--node-scale));
+  transform-origin: center 42px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border: 2px solid #191919;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.figure {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.label {
+  margin-top: 12px;
+  color: #191919;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
