@@ -6,8 +6,13 @@ export function useCopyText(text: string) {
   const [isCopied, setIsCopied] = useState(false);
 
   const copy = async () => {
-    await navigator.clipboard?.writeText(text).catch(() => null);
-    setIsCopied(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch {
+      setIsCopied(false);
+    }
   };
 
   return { isCopied, copy };
