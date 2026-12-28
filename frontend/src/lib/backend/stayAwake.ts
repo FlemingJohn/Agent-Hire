@@ -1,6 +1,6 @@
-import { readBackendUrl } from "@/lib/backend/readBackendUrl";
+import { fetchFromBackend } from "@/lib/backend/fetchFromBackend";
 
 export async function stayAwake(projectId: string, signal: AbortSignal): Promise<void> {
-  const response = await fetch(`${readBackendUrl()}/projects/${projectId}/awake`, { cache: "no-store", signal });
+  const response = await fetchFromBackend(`/projects/${projectId}/awake`, { signal });
   await response.text();
 }
