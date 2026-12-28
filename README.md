@@ -20,7 +20,20 @@
 
 ## Contents
 
-[Problem](#problem) · [Architecture and solution](#architecture-and-solution) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [How the agents work](#how-the-agents-work) · [Screenshots](#screenshots) · [License](#license) · [Local setup](#local-setup)
+[Demo video](#demo-video) · [Problem](#problem) · [Architecture and solution](#architecture-and-solution) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [How the agents work](#how-the-agents-work) · [Screenshots](#screenshots) · [License](#license) · [Local setup](#local-setup)
+
+## Demo video
+
+[Watch the AgentHire demo video](docs/agenthire-demo.mp4) (6 min 31 s). It runs in this order:
+
+1. **Product launch trailer:** a short animated intro to AgentHire.
+2. **The problem:** why trust between AI agents is easy to fake, and what Dumroo Problem 2 asks for.
+3. **Architecture:** how the Next.js app, FastAPI, MCP tools, middleware and the ai layer fit together.
+4. **How it works:** one brief going from upload to a hired team and signed-off work.
+5. **Tech stack:** what each tool does in the network.
+6. **Live demo:** a real run with three highlighted moments: the fake Atlas and Echo blocked before hiring, the client cutting in on the meeting, and Atlas signing off only after the hidden tests pass.
+
+The explainers are built with Remotion in [`launch-video/`](launch-video) and narrated with Gnani.
 
 ## Problem
 
