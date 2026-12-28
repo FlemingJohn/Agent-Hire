@@ -1,0 +1,42 @@
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  height: 4.25rem;
+  padding: 0 var(--space-4);
+  animation: wait 1.4s ease-in-out infinite;
+}
+
+.circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-rule);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.line,
+.shortLine {
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--color-rule);
+}
+
+.line {
+  width: 60%;
+}
+
+.shortLine {
+  width: 38%;
+}
+
+@keyframes wait {
+  50% {
+    opacity: 0.45;
+  }
+}
