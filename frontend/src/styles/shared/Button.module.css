@@ -5,11 +5,15 @@
   gap: var(--space-2);
   min-height: var(--button-height);
   padding: 0 1.125rem;
-  border-radius: 0;
+  border-radius: var(--radius);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   justify-self: start;
+}
+
+.base:hover {
+  filter: opacity(0.85);
 }
 
 .base:disabled {
@@ -43,7 +47,6 @@
 
 .quiet {
   composes: base;
-  min-height: auto;
   padding: 0;
   border: 0;
   background: none;
