@@ -1,7 +1,10 @@
 from livekit.agents import NOT_GIVEN, Agent, AgentServer, AgentSession, JobContext, cli
 from livekit.plugins import gnani
 
+from agenthire.voice.client_interruption import ClientInterruption
 from agenthire.voice.client_listener import ClientListener
+from agenthire.voice.returning_client import ReturningClient
+from agenthire.voice.room_options_for import room_options_for
 from agenthire.voice.room_voice import RoomVoice
 from agenthire.voice.voice_assignment import VoiceAssignment
 
@@ -28,10 +31,15 @@ async def join_as_agent(context: JobContext) -> None:
     if assignment.listens_to_client:
         agent = ClientListener(instructions, assignment.invite_code)
         session.on("conversation_item_added", agent.hear_while_speaking)
-    await session.start(agent=agent, room=context.room)
+    await session.start(agent=agent, room=context.room, room_options=room_options_for(assignment))
 
     voice = RoomVoice(context.room, session, assignment.agent_id)
     session.on("agent_state_changed", voice.tell_the_room)
+    if assignment.listens_to_client:
+        session.on("user_state_changed", ClientInterruption(session, voice, assignment.invite_code).hear)
+        returning = ReturningClient(context.room, session.room_io)
+        context.room.on("participant_connected", returning.listen_again)
+        context.room.on("participant_disconnected", returning.listen_again)
     context.room.on("data_received", voice.hear_packet)
     await context.room.local_participant.set_attributes({"agent_id": assignment.agent_id, "ready": "yes"})
 
