@@ -360,6 +360,7 @@ Every push to `main` deploys both. Set these in the Vercel project settings:
 | --- | --- |
 | `PORT` | `8000` |
 | `NEXT_PUBLIC_AGENTHIRE_BACKEND_URL` | `/api` |
+| `AGENTHIRE_PUBLIC_URL` | The site's own address, like `https://your-site.vercel.app`. Vercel can start extra containers, and they use this to find each other so that only one stays in charge |
 | The Azure OpenAI, LiveKit and Gnani keys from `.env.example` | Your own keys. Without them the site runs with scripted practice agents |
 
 Projects are kept in the container's memory, so they are gone after a new deploy or a few minutes without visitors.
