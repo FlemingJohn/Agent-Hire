@@ -1,1 +1,1 @@
-export type StageTab = "architecture" | "class_diagram" | "entity_relationship" | "notes" | "tests";
+export type StageTab = "summary" | "architecture" | "class_diagram" | "entity_relationship" | "notes" | "tests";
