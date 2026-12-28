@@ -4,7 +4,7 @@ from agenthire.models.attack_kind import AttackKind
 from agenthire.models.attack_report import AttackReport
 from agenthire.models.attack_step import AttackStep
 from agenthire.models.attack_verdict import AttackVerdict
-from agenthire.models.seat_booking_plan import SeatBookingPlan
+from agenthire.models.booking_plan import BookingPlan
 from agenthire.models.work_submission import WorkSubmission
 from agenthire.network.agent_network import AgentNetwork
 from agenthire.reputation.freeze_agent import freeze_agent
@@ -20,8 +20,8 @@ def run_impersonation_attack(network: AgentNetwork) -> AttackReport:
         WorkSubmission(
             project_id=project.project_id,
             agent_id="bolt",
-            title="Seat booking endpoint",
-            plan=SeatBookingPlan(locks_seat_before_saving=False, rejects_when_full=True, steps=["read seats", "save sign-up"]),
+            title="Booking endpoint",
+            plan=BookingPlan(locks_last_one_before_saving=False, rejects_when_none_left=True, steps=["read what is left", "save the booking"]),
             claims_done=True,
         )
     )
