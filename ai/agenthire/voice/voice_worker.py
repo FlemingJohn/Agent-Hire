@@ -1,9 +1,8 @@
-from livekit import rtc
 from livekit.agents import NOT_GIVEN, Agent, AgentServer, AgentSession, JobContext, cli
 from livekit.plugins import gnani
 
 from agenthire.voice.client_listener import ClientListener
-from agenthire.voice.speech_message import SpeechMessage
+from agenthire.voice.room_voice import RoomVoice
 from agenthire.voice.voice_assignment import VoiceAssignment
 
 server = AgentServer()
@@ -31,14 +30,9 @@ async def join_as_agent(context: JobContext) -> None:
         session.on("conversation_item_added", agent.hear_while_speaking)
     await session.start(agent=agent, room=context.room)
 
-    def speak_when_asked(packet: rtc.DataPacket) -> None:
-        if packet.topic != "agent-speech":
-            return
-        message = SpeechMessage.model_validate_json(packet.data)
-        if message.agent_id == assignment.agent_id:
-            session.say(message.text, allow_interruptions=False)
-
-    context.room.on("data_received", speak_when_asked)
+    voice = RoomVoice(context.room, session, assignment.agent_id)
+    session.on("agent_state_changed", voice.tell_the_room)
+    context.room.on("data_received", voice.hear_packet)
     await context.room.local_participant.set_attributes({"agent_id": assignment.agent_id, "ready": "yes"})
 
 
