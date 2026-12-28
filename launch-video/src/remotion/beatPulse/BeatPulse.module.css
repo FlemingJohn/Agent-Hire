@@ -1,0 +1,4 @@
+.pulse {
+  transform: scale(var(--pulse-scale));
+  transform-origin: 50% 50%;
+}
