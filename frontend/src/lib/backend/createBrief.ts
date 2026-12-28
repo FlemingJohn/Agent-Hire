@@ -1,10 +1,12 @@
-import { requestJson } from "@/lib/backend/requestJson";
+import { isProjectReachable } from "@/lib/backend/isProjectReachable";
+import { submitBrief } from "@/lib/backend/submitBrief";
 import type { BriefCreated } from "@/types/hiring/BriefCreated";
 
-export function createBrief(projectName: string, briefText: string, briefFile: File | null): Promise<BriefCreated> {
-  const form = new FormData();
-  form.append("project_name", projectName);
-  form.append("brief_text", briefText);
-  if (briefFile) form.append("brief_file", briefFile);
-  return requestJson<BriefCreated>("/briefs", { method: "POST", body: form });
+const mostTries = 4;
+
+export async function createBrief(projectName: string, briefText: string, briefFile: File | null): Promise<BriefCreated> {
+  for (let tries = 1; ; tries += 1) {
+    const brief = await submitBrief(projectName, briefText, briefFile);
+    if (tries === mostTries || (await isProjectReachable(brief.project_id))) return brief;
+  }
 }
