@@ -21,7 +21,7 @@ def sign_off_work(network: AgentNetwork, signed_action: SignedAction, project_id
     if reviewer.frozen or AgentPermission.SIGN_OFF_WORK not in reviewer.permissions:
         network.activity.record(reviewer.agent_id, project_id, "sign_off_work", "agent may not sign off work", allowed=False)
         return SignOffResult(accepted=False, reason=f"{reviewer.name} is not allowed to sign off work")
-    checks = check_work(submission)
+    checks = check_work(submission, network.projects.get(project_id).domain)
     if project_id in network.sessions.views:
         network.sessions.add_work_checks(project_id, checks)
     failed = [check for check in checks if not check.passed]
