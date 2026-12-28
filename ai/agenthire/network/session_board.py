@@ -27,8 +27,8 @@ class SessionBoard:
         self.views[project_id] = updated
         return updated
 
-    def add_turn(self, project_id: str, speaker_id: str, speaker_name: str, text: str) -> SessionView:
-        turn = SessionTurn(speaker_id=speaker_id, speaker_name=speaker_name, text=text, spoken_at=datetime.now(UTC))
+    def add_turn(self, project_id: str, speaker_id: str, speaker_name: str, text: str, cuts_off: str = "") -> SessionView:
+        turn = SessionTurn(speaker_id=speaker_id, speaker_name=speaker_name, text=text, cuts_off=cuts_off, spoken_at=datetime.now(UTC))
         return self.change(project_id, turns=[*self.view(project_id).turns, turn])
 
     def add_note(self, project_id: str, author_id: str, text: str) -> SessionView:
