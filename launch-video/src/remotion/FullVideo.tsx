@@ -1,50 +1,68 @@
 import React from "react";
-import { Audio, Series, staticFile } from "remotion";
-import type { Brand, VideoProject, VideoScene } from "@/shared/types/project";
-import { AgentTerminal } from "./videos/agentTerminal/AgentTerminal";
-import { AiChecklist } from "./videos/aiChecklist/AiChecklist";
-import { CallToAction } from "./videos/callToAction/CallToAction";
-import { HeroShowcase } from "./videos/heroShowcase/HeroShowcase";
-import { LogoUnfold } from "./videos/logoUnfold/LogoUnfold";
-import { StatRoll } from "./videos/statRoll/StatRoll";
-import { UiHover3D } from "./videos/uiHover3D/UiHover3D";
-import { WordPulse } from "./videos/wordPulse/WordPulse";
+import { AbsoluteFill, Audio, staticFile } from "remotion";
+import { TransitionSeries } from "@remotion/transitions";
+import musicBeats from "@/data/musicBeats.json";
+import type { BeatMap } from "@/shared/types/beatMap";
+import type { VideoProject, VideoScene } from "@/shared/types/project";
+import { useCssVariables } from "@/shared/hooks/useCssVariables";
+import { BeatPulse } from "./beatPulse/BeatPulse";
+import styles from "./FullVideo.module.css";
+import { HeldScene } from "./heldScene/HeldScene";
+import { renderScene } from "./renderScene";
+import { buildTimeline } from "./timeline/buildTimeline";
+import { renderTransition } from "./timeline/renderTransition";
 
-function renderScene(scene: VideoScene, brand: Brand) {
-  switch (scene.templateName) {
-    case "logo-unfold":
-      return <LogoUnfold brand={brand} {...scene.data} />;
-    case "hero-showcase":
-      return <HeroShowcase brand={brand} {...scene.data} />;
-    case "word-pulse":
-      return <WordPulse brand={brand} {...scene.data} />;
-    case "3d-ui-hover":
-      return <UiHover3D brand={brand} {...scene.data} />;
-    case "agent-terminal":
-      return <AgentTerminal brand={brand} {...scene.data} />;
-    case "ai-checklist":
-      return <AiChecklist brand={brand} {...scene.data} />;
-    case "stat-roll":
-      return <StatRoll brand={brand} {...scene.data} />;
-    case "call-to-action":
-      return <CallToAction brand={brand} {...scene.data} />;
+const beatMap: BeatMap = musicBeats;
+
+function hasVoiceover(scenes: VideoScene[]): boolean {
+  for (const scene of scenes) {
+    if (scene.voiceoverFile) {
+      return true;
+    }
   }
+  return false;
 }
 
-export const FullVideo: React.FC<VideoProject> = ({ brand, scenes }) => {
+export const FullVideo: React.FC<VideoProject> = (project) => {
+  const timeline = buildTimeline(project, beatMap);
+  const backdropRef = useCssVariables<HTMLDivElement>({
+    "--bg-color": project.brand.backgroundColor,
+  });
+  const musicVolume = hasVoiceover(project.scenes)
+    ? project.music.volumeUnderVoiceover
+    : project.music.volume;
+
+  const items: React.ReactNode[] = [];
+  for (const entry of timeline) {
+    items.push(
+      <TransitionSeries.Sequence
+        key={entry.scene.id}
+        durationInFrames={entry.durationInFrames}
+      >
+        <BeatPulse beatMap={beatMap} sceneStartFrame={entry.startFrame}>
+          <HeldScene
+            waitFrames={entry.scene.waitFrames}
+            holdFromFrame={entry.scene.holdFromFrame}
+          >
+            {renderScene(entry.scene, project.brand)}
+          </HeldScene>
+        </BeatPulse>
+        {entry.scene.voiceoverFile ? (
+          <Audio src={staticFile(entry.scene.voiceoverFile)} />
+        ) : null}
+      </TransitionSeries.Sequence>,
+    );
+    if (entry.transition) {
+      items.push(renderTransition(entry.transition, `${entry.scene.id}-transition`));
+    }
+  }
+
   return (
-    <Series>
-      {scenes.map((scene) => (
-        <Series.Sequence
-          key={scene.id}
-          durationInFrames={scene.durationInFrames}
-        >
-          {renderScene(scene, brand)}
-          {scene.voiceoverFile ? (
-            <Audio src={staticFile(scene.voiceoverFile)} />
-          ) : null}
-        </Series.Sequence>
-      ))}
-    </Series>
+    <div ref={backdropRef}>
+      <AbsoluteFill className={styles.backdrop}>
+        <TransitionSeries>{items}</TransitionSeries>
+        <Audio src={staticFile(project.music.file)} volume={musicVolume} />
+      </AbsoluteFill>
+    </div>
   );
 };

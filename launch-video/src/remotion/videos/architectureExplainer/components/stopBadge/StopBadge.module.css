@@ -1,0 +1,18 @@
+.badge {
+  position: absolute;
+  top: 108px;
+  right: 120px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background-color: #191919;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+  opacity: var(--badge-opacity);
+  transform: scale(var(--badge-scale));
+  transform-origin: right center;
+  --line-icon-color: #ffffff;
+}

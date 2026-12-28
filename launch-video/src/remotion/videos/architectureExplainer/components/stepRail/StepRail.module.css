@@ -1,0 +1,6 @@
+.rail {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}

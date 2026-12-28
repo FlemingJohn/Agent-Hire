@@ -1,0 +1,25 @@
+.group {
+  position: absolute;
+  top: var(--group-top);
+  left: var(--group-left);
+  width: var(--group-width);
+  height: var(--group-height);
+  border: var(--group-border);
+  border-radius: 12px;
+  background-color: var(--group-fill);
+  opacity: var(--group-opacity);
+}
+
+.label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: var(--label-fill);
+  color: var(--label-color);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}

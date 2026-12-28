@@ -1,15 +1,9 @@
-import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import { staticFile } from "remotion";
 import type { VideoProject, VideoScene } from "@/shared/types/project";
 
-const VOICEOVER_TAIL_SECONDS = 0.6;
-
-async function findVoiceoverSeconds(file: string): Promise<number | null> {
+async function hasFile(file: string): Promise<boolean> {
   const response = await fetch(staticFile(file), { method: "HEAD" });
-  if (!response.ok) {
-    return null;
-  }
-  return getAudioDurationInSeconds(staticFile(file));
+  return response.ok;
 }
 
 async function attachToScene(
@@ -17,25 +11,18 @@ async function attachToScene(
   project: VideoProject,
 ): Promise<VideoScene> {
   const file = `${project.voiceover.folder}/${scene.id}.wav`;
-  const seconds = await findVoiceoverSeconds(file);
-  if (seconds === null) {
-    return { ...scene, voiceoverFile: undefined };
+  if (await hasFile(file)) {
+    return { ...scene, voiceoverFile: file };
   }
-  const voiceoverFrames = Math.ceil(
-    (seconds + VOICEOVER_TAIL_SECONDS) * project.fps,
-  );
-  return {
-    ...scene,
-    voiceoverFile: file,
-    durationInFrames: Math.max(scene.durationInFrames, voiceoverFrames),
-  };
+  return { ...scene, voiceoverFile: undefined };
 }
 
 export async function attachVoiceover(
   project: VideoProject,
 ): Promise<VideoProject> {
-  const scenes = await Promise.all(
-    project.scenes.map((scene) => attachToScene(scene, project)),
-  );
+  const scenes: VideoScene[] = [];
+  for (const scene of project.scenes) {
+    scenes.push(await attachToScene(scene, project));
+  }
   return { ...project, scenes };
 }

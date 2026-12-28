@@ -1,0 +1,49 @@
+.screen {
+  background: var(--bg-color);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.body {
+  position: absolute;
+  top: 256px;
+  left: 120px;
+  right: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.asks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.asksLabel {
+  flex-shrink: 0;
+  width: 150px;
+  color: #191919;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: var(--asks-opacity);
+}
+
+.askRow {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.source {
+  color: #9b9a97;
+  font-size: 18px;
+}
