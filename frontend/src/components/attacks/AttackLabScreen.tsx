@@ -1,8 +1,10 @@
 "use client";
 
+import { ShieldAlert } from "lucide-react";
+import { AttackChoiceCard } from "@/components/attacks/AttackChoiceCard";
 import { AttackResult } from "@/components/attacks/AttackResult";
 import { AppHeader } from "@/components/shared/AppHeader";
-import { Button } from "@/components/shared/Button";
+import { ScreenHeading } from "@/components/shared/ScreenHeading";
 import { useAttackLab } from "@/hooks/useAttackLab";
 import { attackChoices } from "@/lib/attacks/attackChoices";
 import styles from "@/styles/attacks/AttackLabScreen.module.css";
@@ -15,17 +17,14 @@ export function AttackLabScreen() {
     <>
       <AppHeader />
       <main className={screen.screen}>
-        <div>
-          <h1 className={screen.heading}>Attack lab</h1>
-          <p className={screen.subheading}>
-            Run an attack with test accounts on a fresh copy of the network and see what it does. Each run starts from the same made-up data.
-          </p>
-        </div>
+        <ScreenHeading
+          shape={ShieldAlert}
+          title="Attack lab"
+          text="Run an attack on a fresh copy of the network, with test accounts and made-up data, and see how it responds."
+        />
         <div className={styles.choices}>
           {attackChoices().map((choice) => (
-            <Button key={choice.kind} variant={lab.chosen === choice.kind ? "primary" : "plain"} isDisabled={lab.isRunning} onClick={() => lab.run(choice.kind)}>
-              {choice.label}
-            </Button>
+            <AttackChoiceCard key={choice.kind} choice={choice} isChosen={lab.chosen === choice.kind} isDisabled={lab.isRunning} onRun={() => lab.run(choice.kind)} />
           ))}
         </div>
         {lab.report ? <AttackResult report={lab.report} /> : <p className={screen.hint}>Pick an attack to run it.</p>}
