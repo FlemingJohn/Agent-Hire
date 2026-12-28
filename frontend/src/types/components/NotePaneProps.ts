@@ -1,8 +1,9 @@
-import type { SessionNote } from "@/types/session/SessionNote";
+import type { LucideIcon } from "lucide-react";
 
 export type NotePaneProps = {
+  shape: LucideIcon;
   title: string;
-  notes: SessionNote[];
+  notes: string[];
   emptyText: string;
   isWide?: boolean;
 };
