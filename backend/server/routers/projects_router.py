@@ -9,6 +9,7 @@ from agenthire.models.hiring_progress import HiringProgress
 from server.awake_signal import awake_signal
 from server.is_paused import is_paused
 from server.is_working import is_working
+from server.project_elsewhere import project_elsewhere
 from server.run_hiring import run_hiring
 from server.run_kickoff import run_kickoff
 
@@ -18,7 +19,7 @@ projects_router = APIRouter(prefix="/projects", tags=["projects"])
 def known_project(request: Request, project_id: str):
     state = request.app.state.agenthire
     if project_id not in state.network.projects.projects:
-        raise HTTPException(status_code=404, detail="No project with this id")
+        raise project_elsewhere("No project with this id")
     return state
 
 
