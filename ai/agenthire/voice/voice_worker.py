@@ -9,11 +9,12 @@ from agenthire.voice.returning_client import ReturningClient
 from agenthire.voice.room_options_for import room_options_for
 from agenthire.voice.room_voice import RoomVoice
 from agenthire.voice.voice_assignment import VoiceAssignment
+from agenthire.voice.voice_worker_name import voice_worker_name
 
 server = AgentServer(load_threshold=math.inf)
 
 
-@server.rtc_session(agent_name="agenthire-voice")
+@server.rtc_session(agent_name=voice_worker_name())
 async def join_as_agent(context: JobContext) -> None:
     assignment = VoiceAssignment.model_validate_json(context.job.metadata)
     await context.connect()
