@@ -24,7 +24,7 @@ async def speak_with_cut_in(context: KickoffContext, project_id: str, step_index
 
     def show_question() -> None:
         network.sessions.change(project_id, speaking_agent_id=asker.agent_id)
-        network.sessions.add_turn(project_id, asker.agent_id, asker.name, asked_aloud)
+        network.sessions.add_turn(project_id, asker.agent_id, asker.name, asked_aloud, cuts_off=speaker.name)
 
     answering = asyncio.create_task(answer_cut_in(context, project_id, speaker_id, line, asker.name, question.question))
     if heard == line:
