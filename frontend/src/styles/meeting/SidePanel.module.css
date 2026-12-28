@@ -46,6 +46,15 @@
   font-weight: 400;
 }
 
+.cutIn {
+  margin-left: var(--space-2);
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  background: #fdd663;
+  color: #202124;
+  font-size: 0.75rem;
+}
+
 .text {
   color: var(--color-text-secondary);
 }
@@ -60,6 +69,8 @@
 
 @media (max-width: 56rem) {
   .panel {
+    order: -1;
+    max-height: 60dvh;
     width: auto;
     min-height: 20rem;
   }
