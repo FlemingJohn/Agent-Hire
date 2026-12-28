@@ -7,8 +7,12 @@ import { PulseWord } from "./components/pulseWord/PulseWord";
 import { WordStage } from "./components/wordStage/WordStage";
 import { useWordPulse } from "./useWordPulse";
 
-export const WordPulse: React.FC<WordPulseProps> = ({ brand, words }) => {
-  const motion = useWordPulse(words, brand.textColor);
+export const WordPulse: React.FC<WordPulseProps> = ({
+  brand,
+  words,
+  wordStartFrames,
+}) => {
+  const motion = useWordPulse(words, brand.textColor, wordStartFrames);
 
   const screenRef = useCssVariables<HTMLDivElement>({
     "--bg-color": brand.backgroundColor,
