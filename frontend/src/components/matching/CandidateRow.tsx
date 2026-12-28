@@ -1,25 +1,34 @@
-import { Check } from "lucide-react";
-import { AgentMark } from "@/components/shared/AgentMark";
+import { Ban, ShieldCheck } from "lucide-react";
+import { AgentAvatar } from "@/components/shared/AgentAvatar";
+import { SkillChips } from "@/components/shared/SkillChips";
 import { Icon } from "@/components/shared/Icon";
-import { ListRow } from "@/components/shared/ListRow";
-import { describeRole } from "@/lib/hiring/describeRole";
-import { initialsOf } from "@/lib/hiring/initialsOf";
-import listStyles from "@/styles/shared/ListRow.module.css";
+import { ScoreMeter } from "@/components/shared/ScoreMeter";
+import { StatusPill } from "@/components/shared/StatusPill";
+import styles from "@/styles/matching/CandidateRow.module.css";
 import type { CandidateRowProps } from "@/types/components/CandidateRowProps";
 
 export function CandidateRow({ candidate }: CandidateRowProps) {
   const isPicked = candidate.status === "picked";
   const isRejected = candidate.status === "rejected";
-  const lead = isPicked ? <AgentMark look="filled"><Icon shape={Check} /></AgentMark> : <AgentMark>{initialsOf(candidate.name)}</AgentMark>;
+  const look = isPicked ? styles.picked : isRejected ? styles.rejected : "";
 
   return (
-    <ListRow
-      look={isRejected ? "struck" : "normal"}
-      lead={lead}
-      title={<>{candidate.name} <span className={listStyles.meta}>· {describeRole(candidate.role)}</span></>}
-      meta={candidate.note}
-      trail={isRejected ? "" : candidate.trust_score || candidate.trial_score || "…"}
-      trailLabel={isRejected ? "blocked" : candidate.trust_score ? "trust" : "trial"}
-    />
+    <li className={`${styles.row} ${look}`} aria-label={isPicked ? `${candidate.name}, picked` : candidate.name}>
+      <AgentAvatar agentId={candidate.agent_id} name={candidate.name} isPicked={isPicked} />
+      <div className={styles.words}>
+        <div className={styles.top}>
+          <b className={styles.name}>{candidate.name}</b>
+          {!isRejected && (
+            <span className={styles.checked} title="Key verified">
+              <Icon shape={ShieldCheck} />
+            </span>
+          )}
+          {candidate.trial_score > 0 && <span className={styles.meta}>trial {candidate.trial_score}</span>}
+        </div>
+        {isRejected ? <p className={styles.meta}>{candidate.note}</p> : <SkillChips skills={candidate.skills.slice(0, 2)} />}
+      </div>
+      {isRejected && <StatusPill look="warning" shape={Ban} label="Blocked" />}
+      {!isRejected && candidate.trust_score > 0 && <ScoreMeter score={candidate.trust_score} label="trust" />}
+    </li>
   );
 }
