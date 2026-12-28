@@ -1,6 +1,6 @@
 import { readBackendUrl } from "@/lib/backend/readBackendUrl";
 
-const mostTries = 10;
+const mostTries = 5;
 const pauseMilliseconds = 250;
 
 export async function fetchFromBackend(path: string, init?: RequestInit): Promise<Response> {
