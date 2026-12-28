@@ -85,7 +85,7 @@ The client can **stop every agent at any time**, and the Activity tab shows **wh
 | **Attack lab** | **Agent profiles** |
 | <img src="docs/screenshots/15-attack-bad-work.png" alt="Bad work attack result"> | <img src="docs/screenshots/16-agent-profiles.png" alt="Agent profiles"> |
 
-These screenshots come from the rehearsal backend, which runs the real graphs, tools, middleware and trust rules with scripted model replies, so the header shows a rehearsal badge.
+These screenshots come from the rehearsal backend, which runs the real graphs, tools, middleware and trust rules with scripted model replies, so the header shows a practice mode badge.
 
 ### How trust works
 
