@@ -8,6 +8,7 @@ from agenthire.voice.create_session_room import create_session_room
 from agenthire.voice.dispatch_voice_agents import dispatch_voice_agents
 from server.invite_code_for import invite_code_for
 from server.join_details import join_details
+from server.project_elsewhere import project_elsewhere
 from server.session_join import SessionJoin
 from server.start_meeting import start_meeting
 
@@ -19,7 +20,7 @@ async def start_session(project_id: str, request: Request) -> SessionJoin:
     state = request.app.state.agenthire
     project = state.network.projects.projects.get(project_id)
     if project is None:
-        raise HTTPException(status_code=404, detail="No project with this id")
+        raise project_elsewhere("No project with this id")
     if project_id in state.network.sessions.views:
         return join_details(state, project_id, state.network.sessions.view(project_id).invite_code, "Client")
     if project.status != ProjectStatus.TEAM_APPROVED:
@@ -37,7 +38,10 @@ async def start_session(project_id: str, request: Request) -> SessionJoin:
 
 @sessions_router.get("/projects/{project_id}/session")
 def read_session(project_id: str, request: Request) -> SessionView:
-    views = request.app.state.agenthire.network.sessions.views
+    network = request.app.state.agenthire.network
+    if project_id not in network.projects.projects:
+        raise project_elsewhere("No project with this id")
+    views = network.sessions.views
     if project_id not in views:
         raise HTTPException(status_code=404, detail="This project has no session yet")
     return views[project_id]
@@ -48,7 +52,7 @@ def join_session(invite_code: str, request: Request) -> SessionJoin:
     state = request.app.state.agenthire
     view = state.network.sessions.by_invite_code(invite_code)
     if view is None:
-        raise HTTPException(status_code=404, detail="This invite link does not match a session")
+        raise project_elsewhere("This invite link does not match a session")
     return join_details(state, view.project_id, invite_code, "Guest")
 
 
@@ -57,7 +61,7 @@ def let_client_speak(invite_code: str, request: Request) -> SessionView:
     state = request.app.state.agenthire
     view = state.network.sessions.by_invite_code(invite_code)
     if view is None:
-        raise HTTPException(status_code=404, detail="This invite link does not match a session")
+        raise project_elsewhere("This invite link does not match a session")
     state.kickoff_context().speaker.client_floor.take(view.project_id)
     return state.network.sessions.change(view.project_id, speaking_agent_id="client")
 
@@ -67,6 +71,6 @@ async def hear_client(invite_code: str, words: ClientWords, request: Request) ->
     state = request.app.state.agenthire
     view = state.network.sessions.by_invite_code(invite_code)
     if view is None:
-        raise HTTPException(status_code=404, detail="This invite link does not match a session")
+        raise project_elsewhere("This invite link does not match a session")
     await answer_client(state.kickoff_context(), view.project_id, words.text)
     return state.network.sessions.view(view.project_id)
