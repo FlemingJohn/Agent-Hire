@@ -1,0 +1,66 @@
+.meter {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  min-width: 2.75rem;
+}
+
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke-width: 3;
+}
+
+.track {
+  stroke: var(--color-rule);
+}
+
+.arc {
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s;
+}
+
+.high .arc {
+  stroke: var(--color-good);
+}
+
+.middle .arc {
+  stroke: var(--color-middle);
+}
+
+.low .arc {
+  stroke: var(--color-warning);
+}
+
+.score {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.label {
+  display: inline-block;
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.label::first-letter {
+  text-transform: uppercase;
+}
