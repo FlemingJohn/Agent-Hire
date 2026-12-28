@@ -7,7 +7,7 @@ from agenthire.voice.ready_voice_agents import ready_voice_agents
 logger = logging.getLogger(__name__)
 
 
-async def wait_for_voice_agents(project_id: str, agent_ids: list[str], longest_wait_seconds: float = 45, pause_seconds: float = 1) -> list[str]:
+async def wait_for_voice_agents(project_id: str, agent_ids: list[str], longest_wait_seconds: float = 90, pause_seconds: float = 1) -> list[str]:
     deadline = time.monotonic() + longest_wait_seconds
     missing = list(agent_ids)
     while missing and time.monotonic() < deadline:
