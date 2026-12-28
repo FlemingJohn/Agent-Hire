@@ -1,16 +1,15 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { CandidateRow } from "@/components/matching/CandidateRow";
-import { JobPostCard } from "@/components/matching/JobPostCard";
+import { ArrowRight, Search, UserCheck } from "lucide-react";
+import { HiringChecklist } from "@/components/matching/HiringChecklist";
+import { RoleColumn } from "@/components/matching/RoleColumn";
+import { WaitingColumn } from "@/components/matching/WaitingColumn";
 import { AppHeader } from "@/components/shared/AppHeader";
 import { Icon } from "@/components/shared/Icon";
 import { LinkButton } from "@/components/shared/LinkButton";
-import { RowList } from "@/components/shared/RowList";
+import { ScreenHeading } from "@/components/shared/ScreenHeading";
 import { useHiringProgress } from "@/hooks/useHiringProgress";
 import { describePhase } from "@/lib/hiring/describePhase";
-import { describeRole } from "@/lib/hiring/describeRole";
-import { phaseProgress } from "@/lib/hiring/phaseProgress";
 import styles from "@/styles/matching/MatchingScreen.module.css";
 import screen from "@/styles/shared/Screen.module.css";
 import type { ProjectScreenProps } from "@/types/components/ProjectScreenProps";
@@ -18,41 +17,35 @@ import type { ProjectScreenProps } from "@/types/components/ProjectScreenProps";
 export function MatchingScreen({ projectId }: ProjectScreenProps) {
   const { value: progress, problem } = useHiringProgress(projectId);
   const isReady = progress?.phase === "waiting_for_approval" || progress?.phase === "approved";
+  const hasFailed = progress?.phase === "failed";
+  const posts = progress?.posts ?? [];
+  const isWaiting = !isReady && !hasFailed;
 
   return (
     <>
       <AppHeader currentStep="matching" />
-      <main className={screen.screen}>
-        <div>
-          <h1 className={screen.heading}>Finding your team</h1>
-          <p className={screen.subheading}>{progress?.project_name ?? "Loading your project"}</p>
+      <main className={screen.wide}>
+        <ScreenHeading
+          shape={isReady ? UserCheck : Search}
+          title={isReady ? "Your team is picked" : hasFailed ? "Hiring stopped" : "Finding your team"}
+          text={progress ? `${progress.project_name} · ${describePhase(progress)}` : "Loading your project"}
+        >
+          {isReady && (
+            <LinkButton variant="primary" href={`/projects/${projectId}/team`}>
+              See your team
+              <Icon shape={ArrowRight} />
+            </LinkButton>
+          )}
+          {hasFailed && <LinkButton variant="primary" href="/brief">Try another brief</LinkButton>}
+        </ScreenHeading>
+        {isWaiting && <HiringChecklist phase={progress?.phase ?? "reading_brief"} />}
+        <div className={styles.columns}>
+          {posts.map((post) => (
+            <RoleColumn key={post.job_id} post={post} candidates={progress?.candidates.filter((candidate) => candidate.job_id === post.job_id) ?? []} />
+          ))}
+          {isWaiting && posts.length === 0 && ["first", "second", "third"].map((name) => <WaitingColumn key={name} />)}
         </div>
-        <div className={styles.posts}>
-          {progress?.posts.map((post) => <JobPostCard key={post.job_id} post={post} />)}
-        </div>
-        <div className={styles.bar}>
-          <i className={styles.barFill} style={{ width: `${progress ? phaseProgress(progress.phase) : 4}%` }} />
-        </div>
-        <p className={progress?.phase === "failed" ? screen.problem : screen.hint}>{progress ? describePhase(progress) : "Connecting"}</p>
-        {progress?.posts.map((post) => {
-          const applicants = progress.candidates.filter((candidate) => candidate.job_id === post.job_id);
-          if (applicants.length === 0) return null;
-          return (
-            <section key={post.job_id}>
-              <h2 className={styles.roleHeading}>{describeRole(post.role)}</h2>
-              <RowList>
-                {applicants.map((candidate) => <CandidateRow key={candidate.agent_id} candidate={candidate} />)}
-              </RowList>
-            </section>
-          );
-        })}
-        {isReady && (
-          <LinkButton variant="primary" href={`/projects/${projectId}/team`}>
-            See your team
-            <Icon shape={ArrowRight} />
-          </LinkButton>
-        )}
-        {problem && <p className={screen.problem}>{problem}</p>}
+        {problem && <p className={screen.problem} role="alert">{problem}</p>}
       </main>
     </>
   );
