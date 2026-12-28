@@ -52,6 +52,16 @@ def join_session(invite_code: str, request: Request) -> SessionJoin:
     return join_details(state, view.project_id, invite_code, "Guest")
 
 
+@sessions_router.post("/sessions/{invite_code}/client-speaking")
+def let_client_speak(invite_code: str, request: Request) -> SessionView:
+    state = request.app.state.agenthire
+    view = state.network.sessions.by_invite_code(invite_code)
+    if view is None:
+        raise HTTPException(status_code=404, detail="This invite link does not match a session")
+    state.kickoff_context().speaker.client_floor.take(view.project_id)
+    return state.network.sessions.change(view.project_id, speaking_agent_id="client")
+
+
 @sessions_router.post("/sessions/{invite_code}/client-words")
 async def hear_client(invite_code: str, words: ClientWords, request: Request) -> SessionView:
     state = request.app.state.agenthire
