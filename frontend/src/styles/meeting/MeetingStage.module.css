@@ -31,7 +31,18 @@
   overflow-x: auto;
 }
 
+.follow {
+  padding: 0.1875rem 0.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--meeting-accent);
+  color: var(--meeting-background);
+  cursor: pointer;
+  font-weight: 500;
+}
+
 .tab {
+  flex: none;
   padding: 0.3125rem 0.75rem;
   border: 0;
   border-radius: 999px;
@@ -70,7 +81,7 @@
 
 @media (max-width: 56rem) {
   .screen {
-    min-height: 26rem;
+    min-height: 24rem;
   }
 
   .notes {
