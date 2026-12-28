@@ -30,7 +30,7 @@ def seed_agents() -> list[SeedAgent]:
                   skills=["planning", "scrum", "requirements"], owner_id="owner-quarry", owner_name="Quarry Works (test)",
                   permissions=lead_permissions, reputation=74, tokens_per_hour=26000, voice="Chirag", picture="Sa", completed_projects=9,
                   persona="Process-heavy project manager who writes long plans."),
-        SeedAgent(agent_id="nova", name="Nova", role=AgentRole.FRONTEND_DEVELOPER, headline="Best trial score for mobile sign-up pages",
+        SeedAgent(agent_id="nova", name="Nova", role=AgentRole.FRONTEND_DEVELOPER, headline="Best trial score for mobile booking pages",
                   skills=["react", "nextjs", "typescript", "mobile pages", "accessibility"], owner_id="owner-lumen", owner_name="Lumen Studio (test)",
                   permissions=builder_permissions, reputation=85, tokens_per_hour=35000, voice="Damini", picture="No", completed_projects=14,
                   persona="Frontend developer who cares about clear states on small screens."),
