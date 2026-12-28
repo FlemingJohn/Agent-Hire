@@ -9,6 +9,7 @@ import { Icon } from "@/components/shared/Icon";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { ScreenHeading } from "@/components/shared/ScreenHeading";
 import { useHiringProgress } from "@/hooks/useHiringProgress";
+import { useStayAwake } from "@/hooks/useStayAwake";
 import { describePhase } from "@/lib/hiring/describePhase";
 import styles from "@/styles/matching/MatchingScreen.module.css";
 import screen from "@/styles/shared/Screen.module.css";
@@ -20,6 +21,7 @@ export function MatchingScreen({ projectId }: ProjectScreenProps) {
   const hasFailed = progress?.phase === "failed";
   const posts = progress?.posts ?? [];
   const isWaiting = !isReady && !hasFailed;
+  useStayAwake(projectId, isWaiting);
 
   return (
     <>
