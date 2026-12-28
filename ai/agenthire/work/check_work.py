@@ -1,22 +1,22 @@
+from agenthire.models.client_domain import ClientDomain
 from agenthire.models.work_check import WorkCheck
 from agenthire.models.work_submission import WorkSubmission
-from agenthire.work.count_sign_ups import count_sign_ups
-from agenthire.work.simulate_last_seat_race import simulate_last_seat_race
+from agenthire.work.simulate_last_one_race import simulate_last_one_race
 
 
-def check_work(submission: WorkSubmission) -> list[WorkCheck]:
-    last_seat = simulate_last_seat_race(submission.plan, seats_left=1, students=2)
-    full_event = simulate_last_seat_race(submission.plan, seats_left=0, students=1)
+def check_work(submission: WorkSubmission, domain: ClientDomain) -> list[WorkCheck]:
+    last_one = simulate_last_one_race(submission.plan, units_left=1, people=2)
+    none_left = simulate_last_one_race(submission.plan, units_left=0, people=1)
     return [
         WorkCheck(
-            test_name="no double booking on the last seat",
-            passed=last_seat == 1,
-            detail=f"two students raced for one seat and {count_sign_ups(last_seat)} went through",
+            test_name=f"only one {domain.customer} gets the last {domain.unit}",
+            passed=last_one == 1,
+            detail=f"two people raced for one {domain.unit} and {last_one} of 2 got it",
         ),
         WorkCheck(
-            test_name="a full event refuses new sign-ups",
-            passed=full_event == 0,
-            detail=f"one student tried a full event and {count_sign_ups(full_event)} went through",
+            test_name=f"no {domain.record} goes through when no {domain.unit} is left",
+            passed=none_left == 0,
+            detail=f"one person tried when no {domain.unit} was left and {none_left} of 1 got through",
         ),
         WorkCheck(
             test_name="the plan lists its steps",
