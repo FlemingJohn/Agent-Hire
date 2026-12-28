@@ -6,6 +6,7 @@ from agenthire.kickoff.choose_question import choose_question
 from agenthire.kickoff.kickoff_context import KickoffContext
 from agenthire.kickoff.kickoff_plan import kickoff_plan
 from agenthire.kickoff.kickoff_state import KickoffState
+from agenthire.kickoff.meeting_briefing_for import meeting_briefing_for
 from agenthire.kickoff.speak_with_cut_in import speak_with_cut_in
 from agenthire.kickoff.spoken_reply import spoken_reply
 from agenthire.kickoff.step_prompt import step_prompt
@@ -23,10 +24,11 @@ async def take_step_node(state: KickoffState, runtime: Runtime[KickoffContext]) 
         agent_id,
         project.project_id,
         step.prompt_name,
-        step_prompt(network, project, step, agent_id),
+        step_prompt(network, step, agent_id),
         tools=await runtime.context.tool_source.tools(),
     )
-    result = await agent.ainvoke({"messages": [HumanMessage(content="It is your turn in the meeting.")]})
+    briefing = meeting_briefing_for(network, project.project_id, agent_id)
+    result = await agent.ainvoke({"messages": [HumanMessage(content=briefing.as_message())]})
     if network.stop_switch.is_stopped(project.project_id):
         network.sessions.change(project.project_id, speaking_agent_id="")
         return {"next_step": "take_step"}
