@@ -47,6 +47,7 @@ async def test_prepared_questions_cut_in_during_their_topic_and_get_an_answer():
     turns = network.sessions.view("c1").turns
     cut = next(index for index, turn in enumerate(turns) if "Can students cancel" in turn.text)
     assert [turn.speaker_name for turn in turns[cut - 1 : cut + 2]] == ["Nova", "Atlas", "Nova"]
+    assert [turn.cuts_off for turn in turns[cut - 1 : cut + 2]] == ["", "Nova", ""]
     asked = len(network.questions.asked["c1"])
     assert 2 <= asked <= most_cut_ins
     assert sum(note.text.startswith("To confirm with the client:") for note in network.sessions.view("c1").requirements) == asked
