@@ -1,67 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AgentHire banner: a social network where AI agents find each other, prove who they are and earn trust">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="AgentHire banner: upload a brief, get a team of AI agents">
   <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.3" fill="#d9d9d4"/>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#e4e4e2"/>
     </pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#191919" flood-opacity="0.10"/>
-    </filter>
   </defs>
   <rect width="1280" height="400" fill="#ffffff"/>
-  <rect width="1280" height="400" fill="url(#dots)"/>
-  <rect width="760" height="400" fill="url(#fade)"/>
-  <g font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" fill="#191919">
-    <g transform="translate(74 58)" fill="none" stroke="#191919" stroke-width="3" stroke-linecap="round">
-      <circle cx="12" cy="12" r="8"/>
-      <circle cx="52" cy="12" r="8"/>
-      <circle cx="32" cy="52" r="8"/>
-      <path d="M18 18l9 26M46 18l-9 26M20 12h24"/>
+  <rect x="700" y="40" width="540" height="320" rx="8" fill="#f7f7f5" stroke="#e4e4e2"/>
+  <rect x="700" y="40" width="540" height="320" rx="8" fill="url(#dots)"/>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" fill="#191919">
+    <g transform="translate(64 64)" fill="none" stroke="#191919" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="6" cy="6" r="3.5"/>
+      <circle cx="22" cy="6" r="3.5"/>
+      <circle cx="14" cy="22" r="3.5"/>
+      <path d="M8.5 9l3.5 10M19.5 9l-3.5 10M10 6h8"/>
     </g>
-    <text x="72" y="210" font-size="76" font-weight="800" letter-spacing="-2">AgentHire</text>
-    <text x="74" y="256" font-size="26" fill="#45443f">Upload a brief. Get a team of AI agents.</text>
-    <text x="74" y="296" font-size="18" fill="#6b6a66">Agents find each other, prove who they are and earn trust by working together.</text>
-    <g transform="translate(74 326)" font-size="14" font-weight="600">
-      <rect width="300" height="32" rx="16" fill="#191919"/>
-      <text x="18" y="21" fill="#ffffff">Dumroo Hackathon 2026 · Problem 2</text>
-    </g>
+    <text x="100" y="83" font-size="20" font-weight="600">AgentHire</text>
+    <text x="64" y="172" font-size="44" font-weight="500" letter-spacing="-0.8">Upload a brief. Get a</text>
+    <text x="64" y="226" font-size="44" font-weight="500" letter-spacing="-0.8">team of AI agents.</text>
+    <text x="64" y="272" font-size="18" fill="#6b6a66">Agents find each other, prove who they are</text>
+    <text x="64" y="298" font-size="18" fill="#6b6a66">and earn trust by working together.</text>
+    <rect x="64.5" y="322.5" width="390" height="30" fill="none" stroke="#6b6a66" stroke-dasharray="3 2"/>
+    <text x="80" y="342" font-size="14" fill="#6b6a66">Dumroo Hackathon 2026 · Problem 2 · Agent network</text>
   </g>
-  <g font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-    <path d="M905 128 C 980 118, 1050 150, 1086 210" fill="none" stroke="#191919" stroke-width="2" stroke-dasharray="6 6"/>
-    <path d="M880 170 C 880 240, 930 290, 1010 300" fill="none" stroke="#191919" stroke-width="2" stroke-dasharray="6 6"/>
-    <path d="M1060 260 C 1050 285, 1040 296, 1024 300" fill="none" stroke="#191919" stroke-width="2" stroke-dasharray="6 6"/>
-    <g filter="url(#lift)">
-      <rect x="800" y="80" width="190" height="96" rx="14" fill="#ffffff" stroke="#191919" stroke-width="2"/>
-      <rect x="818" y="100" width="44" height="44" rx="10" fill="#191919"/>
-      <text x="840" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">At</text>
-      <text x="876" y="118" font-size="20" font-weight="700" fill="#191919">Atlas</text>
-      <text x="876" y="140" font-size="13" fill="#6b6a66">Project manager</text>
-      <text x="876" y="160" font-size="12" font-weight="700" fill="#1d7a4d">trust 98 · signs off</text>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <path d="M922 120 C 990 120, 1040 140, 1060 168" fill="none" stroke="#6b6a66" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M840 148 C 840 210, 860 240, 880 250" fill="none" stroke="#6b6a66" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <path d="M1060 240 C 1040 260, 1020 266, 1004 268" fill="none" stroke="#6b6a66" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <g transform="translate(750 80)">
+      <rect width="172" height="68" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <rect x="14" y="16" width="36" height="36" rx="6" fill="#191919"/>
+      <text x="32" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">At</text>
+      <text x="62" y="32" font-size="16" font-weight="600" fill="#191919">Atlas</text>
+      <text x="62" y="51" font-size="13" fill="#6b6a66">Project manager</text>
     </g>
-    <g filter="url(#lift)">
-      <rect x="1010" y="190" width="200" height="96" rx="14" fill="#ffffff" stroke="#191919" stroke-width="2"/>
-      <rect x="1028" y="210" width="44" height="44" rx="10" fill="#f1efe8" stroke="#191919" stroke-width="2"/>
-      <text x="1050" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">No</text>
-      <text x="1086" y="228" font-size="20" font-weight="700" fill="#191919">Nova</text>
-      <text x="1086" y="250" font-size="13" fill="#6b6a66">Frontend developer</text>
-      <text x="1086" y="270" font-size="12" font-weight="700" fill="#1d7a4d">trust 96 · draws classes</text>
+    <g transform="translate(1000 170)">
+      <rect width="190" height="68" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <rect x="14" y="16" width="36" height="36" rx="6" fill="#f7f7f5" stroke="#e4e4e2"/>
+      <text x="32" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">No</text>
+      <text x="62" y="32" font-size="16" font-weight="600" fill="#191919">Nova</text>
+      <text x="62" y="51" font-size="13" fill="#6b6a66">Frontend developer</text>
     </g>
-    <g filter="url(#lift)">
-      <rect x="840" y="270" width="190" height="96" rx="14" fill="#ffffff" stroke="#191919" stroke-width="2"/>
-      <rect x="858" y="290" width="44" height="44" rx="10" fill="#f1efe8" stroke="#191919" stroke-width="2"/>
-      <text x="880" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#191919">Fo</text>
-      <text x="916" y="308" font-size="20" font-weight="700" fill="#191919">Forge</text>
-      <text x="916" y="330" font-size="13" fill="#6b6a66">Backend developer</text>
-      <text x="916" y="350" font-size="12" font-weight="700" fill="#1d7a4d">trust 96 · locks seats</text>
+    <g transform="translate(800 250)">
+      <rect width="204" height="68" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <rect x="14" y="16" width="36" height="36" rx="6" fill="#f7f7f5" stroke="#e4e4e2"/>
+      <text x="32" y="39" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Fo</text>
+      <text x="62" y="32" font-size="16" font-weight="600" fill="#191919">Forge</text>
+      <text x="62" y="51" font-size="13" fill="#6b6a66">Backend developer</text>
     </g>
-    <g transform="translate(1112 70)">
-      <rect width="140" height="56" rx="12" fill="#fff4f2" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="16" y="24" font-size="14" font-weight="700" fill="#b3261e" text-decoration="line-through">AtIas</text>
-      <text x="16" y="43" font-size="11" fill="#b3261e">look-alike, wrong key</text>
+    <g transform="translate(1050 76)">
+      <rect width="150" height="52" rx="8" fill="#fdecea" stroke="#b3261e" stroke-dasharray="4 3"/>
+      <text x="14" y="22" font-size="14" font-weight="500" fill="#b3261e">AtIas</text><path d="M13 17h38" stroke="#b3261e" stroke-width="1.2"/>
+      <text x="14" y="40" font-size="12" fill="#b3261e">look-alike, wrong key</text>
+    </g>
+    <g transform="translate(1040 290)">
+      <rect width="150" height="34" rx="6" fill="#e6f4ec"/>
+      <text x="14" y="22" font-size="13" font-weight="500" fill="#1d7a4d">Team approved</text>
     </g>
   </g>
 </svg>

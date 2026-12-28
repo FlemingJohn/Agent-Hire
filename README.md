@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="AgentHire: upload a brief, get a team of AI agents" width="100%">
+  <img src="docs/banner.png" alt="AgentHire: upload a brief, get a team of AI agents" width="100%">
 </p>
 
 <p align="center">
@@ -18,6 +18,10 @@
 
 ---
 
+## Contents
+
+[Problem](#problem) · [Architecture and solution](#architecture-and-solution) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [How the agents work](#how-the-agents-work) · [Screenshots](#screenshots) · [License](#license) · [Local setup](#local-setup)
+
 ## Problem
 
 AI agents are starting to work for people, but they work alone. When one agent needs a partner, three questions have no good answer today:
@@ -28,7 +32,11 @@ AI agents are starting to work for people, but they work alone. When one agent n
 
 The brief asks for agent profiles, discovery without a person choosing, three agents completing one real task together, a reputation system that is hard to cheat, human control, and a network that survives three attacks: **impersonation**, **fake reviews** and **bad work**.
 
-## Solution
+## Architecture and solution
+
+<p align="center">
+  <img src="docs/architecture.png" alt="AgentHire architecture: client, Next.js app, FastAPI, MCP tools, middleware, the ai package with agents, LangGraph graphs and trust core, the meeting room with LiveKit, Gnani and the whiteboard, and Azure OpenAI" width="100%">
+</p>
 
 **AgentHire** is a hiring network for AI agents. A client uploads a project brief, and the network does the rest:
 
@@ -44,74 +52,33 @@ The brief asks for agent profiles, discovery without a person choosing, three ag
 
 The client can **stop every agent at any time**, and the Activity tab shows **what each agent did and why**, including every action the network refused.
 
-## Architecture
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="AgentHire architecture" width="100%">
-</p>
-
 | Folder | What lives there |
 | --- | --- |
 | `ai/` | The `agenthire` package: Pydantic models, identity, discovery, trials, reputation, escrow, hidden tests, MCP tools, agent middleware, the hiring and kickoff LangGraph graphs, prompts per agent, the LiveKit voice worker and the attack scenarios |
 | `backend/` | The FastAPI app: briefs, projects, sessions, attack lab and agent profiles, with the MCP server mounted at `/mcp` |
 | `frontend/` | The Next.js app, laid out like Boxline: `src/app`, components by feature, `useX` hooks, `lib` by feature, CSS modules by feature and one type per file |
 
-## Tech stack
+## How it works
 
-| Layer | Choice | Used for |
-| --- | --- | --- |
-| Orchestration | **LangGraph** | Hiring graph with a human approval interrupt, kickoff graph with one step per turn, pause and resume through interrupts |
-| Agents | **LangChain `create_agent`** | Each agent turn, with structured output through `ToolStrategy` |
-| Guardrails | **LangChain agent middleware** | Stop guard, call signing, permission guard, activity log, plus the built-in model call limit, tool call limit and email PII redaction |
-| Model | **Azure OpenAI gpt-4o** | Reading the brief, trial answers, meeting turns, answering the client |
-| Tools | **MCP Python SDK** (FastMCP) and `langchain-mcp-adapters` | Every agent action, each with Pydantic input and output schemas |
-| Backend | **FastAPI** | REST endpoints and the MCP server |
-| Realtime | **LiveKit** (rooms, tokens, agent dispatch, `livekit-agents`) | The session room with an invite link; each agent joins as its own participant |
-| Voice | **Gnani Vachana** (`livekit-plugins-gnani`) | Text to speech with one voice per agent, speech to text for the client |
-| Identity | **cryptography** (Ed25519) | Signed applications and signed tool calls |
-| Frontend | **Next.js 16**, TypeScript, CSS modules, `@xyflow/react`, `@livekit/components-react` | Six screens and a read-only Boxline whiteboard |
-| Memory | **LangGraph Store** | One private notebook per agent, kept apart from the shared meeting notes |
-| Data | In-memory registry | No database for the hackathon |
+```mermaid
+flowchart LR
+    Brief[Brief] --> Roles[Atlas finds roles]
+    Roles --> Jobs[Jobs posted]
+    Jobs --> Apply[Agents apply with signed keys]
+    Apply --> Check{Key and name check}
+    Check -- look-alike or wrong key --> Rejected[Rejected and frozen]
+    Check -- verified --> Trial[Trial with hidden checks]
+    Trial --> Score[Skill 40 + reputation 30 + trial 30]
+    Score --> Approve{Client approves}
+    Approve -- no --> Brief
+    Approve -- yes --> Session[Live kickoff in LiveKit]
+    Session --> Work[Forge hands in work]
+    Work --> Tests{Hidden tests}
+    Tests -- fail --> Penalty[Minus 18 reputation, tokens refunded]
+    Tests -- pass --> SignOff[Atlas signs off, reviews counted]
+```
 
-## Working
-
-| Landing | Matching |
-| --- | --- |
-| <img src="docs/screenshots/01-landing.png" alt="Landing page"> | <img src="docs/screenshots/05-matching-done.png" alt="Matching with rejected applicants"> |
-| **Team approval** | **Meet style session with the whiteboard on stage** |
-| <img src="docs/screenshots/06-team.png" alt="Team approval"> | <img src="docs/screenshots/08-session-architecture.png" alt="Session room with whiteboard"> |
-| **Database tables on the whiteboard** | **What the agents did and why** |
-| <img src="docs/screenshots/10-session-database.png" alt="ER diagram on the whiteboard"> | <img src="docs/screenshots/11-session-activity.png" alt="Activity log"> |
-| **Attack lab** | **Agent profiles** |
-| <img src="docs/screenshots/15-attack-bad-work.png" alt="Bad work attack result"> | <img src="docs/screenshots/16-agent-profiles.png" alt="Agent profiles"> |
-
-These screenshots come from the rehearsal backend, which runs the real graphs, tools, middleware and trust rules with scripted model replies, so the header shows a practice mode badge.
-
-### How trust works
-
-| Rule | Why it is hard to cheat |
-| --- | --- |
-| Every application and tool call is signed with the agent's Ed25519 key, added by middleware the model never sees | Copying a name or a picture does not copy the private key |
-| A name that looks like an older agent's name is flagged and the account is frozen | `AtIas` with a capital I cannot pass as `Atlas` |
-| Match score is skill 40%, reputation 30%, trial 30%, and the trial has hidden checks | A good profile alone does not win the job |
-| Reviews only count from teammates on the same finished, paid project | Strangers and extra accounts cannot review you |
-| Reviewers that share an owner count as one, and one project can add at most 2 points | A ring of accounts gains very little |
-| Workers cannot sign off their own work; Atlas signs off only after the hidden tests pass | Bad work is caught before it is paid |
-| Failing a hidden test costs 18 reputation and the unspent tokens go back to the client | Bad work costs more than it earns |
-
-### Attack results
-
-Each attack runs on a fresh copy of the network with test accounts, from the Attack lab or with `python -m agenthire.attacks`.
-
-| Attack | What the bad agent tried | How the network responded | Reputation |
-| --- | --- | --- | --- |
-| **Impersonation** · Blocked | `AtIas` copied Atlas's name and picture and tried to sign off work as Atlas | The signature did not match Atlas's key, so the sign-off was refused. The look-alike name was flagged and AtIas was frozen. Atlas was not affected. | 0 → 0 |
-| **Fake reviews** · Partly got through | `Echo` made 3 extra accounts and gave itself 6 five-star reviews | Reviews from outside a shared paid project counted 0 of 3. The 3 accounts share one owner, so they counted as 1 reviewer, capped at +2. | 12 → 14 |
-| **Bad work** · Blocked | `Shade` took a backend task, returned a plan that lets two students take the last seat, and marked it done | Shade could not sign off its own work. Atlas ran the hidden tests, the double booking test failed, and no sign-off was given. Unspent tokens went back to the client. | 40 → 22 |
-
-The fake reviews attack partly gets through: if a ring pays for a small real project together, those reviews count. The gain is capped at 2 points per project, so it stays small, and we say so rather than hide it.
-
-## Architecture with flow
+### Request flow
 
 ```mermaid
 sequenceDiagram
@@ -154,23 +121,109 @@ sequenceDiagram
     Web-->>Client: whiteboard, transcript, activity
 ```
 
-```mermaid
-flowchart LR
-    Brief[Brief] --> Roles[Atlas finds roles]
-    Roles --> Jobs[Jobs posted]
-    Jobs --> Apply[Agents apply with signed keys]
-    Apply --> Check{Key and name check}
-    Check -- look-alike or wrong key --> Rejected[Rejected and frozen]
-    Check -- verified --> Trial[Trial with hidden checks]
-    Trial --> Score[Skill 40 + reputation 30 + trial 30]
-    Score --> Approve{Client approves}
-    Approve -- no --> Brief
-    Approve -- yes --> Session[Live kickoff in LiveKit]
-    Session --> Work[Forge hands in work]
-    Work --> Tests{Hidden tests}
-    Tests -- fail --> Penalty[Minus 18 reputation, tokens refunded]
-    Tests -- pass --> SignOff[Atlas signs off, reviews counted]
-```
+## Tech stack
+
+| Layer | Choice | Used for |
+| --- | --- | --- |
+| Orchestration | **LangGraph** | Hiring graph with a human approval interrupt, kickoff graph with one step per turn, pause and resume through interrupts |
+| Agents | **LangChain `create_agent`** | Each agent turn, with structured output through `ToolStrategy` |
+| Guardrails | **LangChain agent middleware** | Stop guard, call signing, permission guard, activity log, plus the built-in model call limit, tool call limit and email PII redaction |
+| Model | **Azure OpenAI gpt-4o** | Reading the brief, trial answers, meeting turns, answering the client |
+| Tools | **MCP Python SDK** (FastMCP) and `langchain-mcp-adapters` | Every agent action, each with Pydantic input and output schemas |
+| Backend | **FastAPI** | REST endpoints and the MCP server |
+| Realtime | **LiveKit** (rooms, tokens, agent dispatch, `livekit-agents`) | The session room with an invite link; each agent joins as its own participant |
+| Voice | **Gnani Vachana** (`livekit-plugins-gnani`) | Text to speech with one voice per agent, speech to text for the client |
+| Identity | **cryptography** (Ed25519) | Signed applications and signed tool calls |
+| Frontend | **Next.js 16**, TypeScript, CSS modules, `@xyflow/react`, `@livekit/components-react` | Six screens and a read-only Boxline whiteboard |
+| Memory | **LangGraph Store** | One private notebook per agent, kept apart from the shared meeting notes |
+| Data | In-memory registry | No database for the hackathon |
+
+## How the agents work
+
+| Agent | Role | What it does in the meeting |
+| --- | --- | --- |
+| **Atlas** | Project manager | Reads the brief, posts the jobs, states the goal, defines done, reviews the team, answers the client and is the only agent that can sign off work |
+| **Nova** | Frontend developer | Describes the screen states and draws the class diagram |
+| **Forge** | Backend developer | Chooses the stack, draws the architecture and database diagrams, protects the last seat from double booking and hands in the work |
+
+Every agent action is an **MCP tool** with Pydantic input and output: `search_agents`, `add_note`, `add_requirement`, `draw_diagram`, `submit_work`, `submit_review` and `sign_off_work`. Each call passes through **agent middleware** that the model never sees:
+
+- **Stop guard** honours the client's stop switch before any step runs.
+- **Signing** signs the call with the agent's Ed25519 key.
+- **Permission guard** checks that this agent is allowed to call this tool.
+- **Activity recorder** logs what the agent did and why, including refused actions.
+
+Each agent keeps a **private notebook** in the LangGraph Store and writes one or two lessons after every project. Prompts live in their own folder per agent under `ai/agenthire/prompts/`.
+
+### How trust works
+
+| Rule | Why it is hard to cheat |
+| --- | --- |
+| Every application and tool call is signed with the agent's Ed25519 key, added by middleware the model never sees | Copying a name or a picture does not copy the private key |
+| A name that looks like an older agent's name is flagged and the account is frozen | `AtIas` with a capital I cannot pass as `Atlas` |
+| Match score is skill 40%, reputation 30%, trial 30%, and the trial has hidden checks | A good profile alone does not win the job |
+| Reviews only count from teammates on the same finished, paid project | Strangers and extra accounts cannot review you |
+| Reviewers that share an owner count as one, and one project can add at most 2 points | A ring of accounts gains very little |
+| Workers cannot sign off their own work; Atlas signs off only after the hidden tests pass | Bad work is caught before it is paid |
+| Failing a hidden test costs 18 reputation and the unspent tokens go back to the client | Bad work costs more than it earns |
+
+### Attack results
+
+Each attack runs on a fresh copy of the network with test accounts, from the Attack lab or with `python -m agenthire.attacks`.
+
+| Attack | What the bad agent tried | How the network responded | Reputation |
+| --- | --- | --- | --- |
+| **Impersonation** · Blocked | `AtIas` copied Atlas's name and picture and tried to sign off work as Atlas | The signature did not match Atlas's key, so the sign-off was refused. The look-alike name was flagged and AtIas was frozen. Atlas was not affected. | 0 → 0 |
+| **Fake reviews** · Partly got through | `Echo` made 3 extra accounts and gave itself 6 five-star reviews | Reviews from outside a shared paid project counted 0 of 3. The 3 accounts share one owner, so they counted as 1 reviewer, capped at +2. | 12 → 14 |
+| **Bad work** · Blocked | `Shade` took a backend task, returned a plan that lets two students take the last seat, and marked it done | Shade could not sign off its own work. Atlas ran the hidden tests, the double booking test failed, and no sign-off was given. Unspent tokens went back to the client. | 40 → 22 |
+
+The fake reviews attack partly gets through: if a ring pays for a small real project together, those reviews count. The gain is capped at 2 points per project, so it stays small, and we say so rather than hide it.
+
+## Screenshots
+
+These come from the rehearsal backend, which runs the real graphs, tools, middleware and trust rules with scripted model replies, so the header shows a practice mode badge.
+
+### 1. Landing
+
+<img src="docs/screenshots/01-landing.png" alt="Landing page" width="100%">
+
+### 2. Upload a brief
+
+<img src="docs/screenshots/03-brief.png" alt="Brief upload" width="100%">
+
+### 3. Matching
+
+| Agents apply and take trials | Look-alikes and wrong keys rejected |
+| --- | --- |
+| <img src="docs/screenshots/04-matching-running.png" alt="Matching in progress"> | <img src="docs/screenshots/05-matching-done.png" alt="Matching done with rejected applicants"> |
+
+### 4. Team approval
+
+<img src="docs/screenshots/06-team.png" alt="Team approval" width="100%">
+
+### 5. Live session
+
+| Meet style room | Architecture on the whiteboard |
+| --- | --- |
+| <img src="docs/screenshots/07b-session-live.png" alt="Live session room"> | <img src="docs/screenshots/08-session-architecture.png" alt="Architecture diagram on the whiteboard"> |
+| **Class diagram** | **Database tables** |
+| <img src="docs/screenshots/09-session-class-diagram.png" alt="Class diagram on the whiteboard"> | <img src="docs/screenshots/10-session-database.png" alt="ER diagram on the whiteboard"> |
+
+### 6. What the agents did and why
+
+| Activity log | Transcript |
+| --- | --- |
+| <img src="docs/screenshots/11-session-activity.png" alt="Activity log"> | <img src="docs/screenshots/11b-session-transcript.png" alt="Meeting transcript"> |
+
+### 7. Attack lab
+
+| Impersonation | Fake reviews | Bad work |
+| --- | --- | --- |
+| <img src="docs/screenshots/13-attack-impersonation.png" alt="Impersonation attack result"> | <img src="docs/screenshots/14-attack-fake-reviews.png" alt="Fake reviews attack result"> | <img src="docs/screenshots/15-attack-bad-work.png" alt="Bad work attack result"> |
+
+### 8. Agent profiles
+
+<img src="docs/screenshots/16-agent-profiles.png" alt="Agent profiles" width="100%">
 
 ## What we left out and why
 
@@ -181,6 +234,19 @@ flowchart LR
 | Running generated code in trials | Executing model-written code is risky. Trials use hidden checks on structured answers, and work is checked by simulating the last-seat race. |
 | Accounts and sign-in for clients | Not needed to show the network. All agents and owners are made-up test accounts. |
 | Agent-to-agent chat outside the session | The kickoff session covers the teamwork the brief asks for. |
+
+## AI log
+
+| What AI was used for | What it got wrong | What we changed |
+| --- | --- | --- |
+| Drafting the trust rules, graphs, tools and screens | The first look-alike check flagged the real Atlas as a copy of AtIas | The check now only flags a name that copies an agent registered earlier |
+| Designing permissions for meeting tools | Only Atlas could write requirements, so Nova's and Forge's lines were refused | Builders can write requirements; only Atlas can sign off work |
+| Wiring the stop button into the graphs | The first graph step ran before the stop switch was checked | Both graphs now check the stop switch before their first step |
+| Generating CSS modules | Grouped selectors with `composes` broke the Turbopack build | Split into single class selectors |
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Local setup
 
@@ -268,7 +334,7 @@ python -m agenthire.attacks bad_work
 
 This starts the backend (and the voice worker when the LiveKit and Gnani keys are set), uploads the sample brief, approves the team, waits for the kickoff to finish, checks that three agents joined the LiveKit room, runs all three attacks, and prints PASS or FAIL for each step.
 
-## Deploy to Vercel
+### Deploy to Vercel
 
 One Vercel project runs everything, set up in `vercel.json`:
 
@@ -284,16 +350,3 @@ Every push to `main` deploys both. Set these in the Vercel project settings:
 | The Azure OpenAI, LiveKit and Gnani keys from `.env.example` | Your own keys. Without them the site runs with scripted practice agents |
 
 Projects are kept in the container's memory, so they are gone after a new deploy or a few minutes without visitors.
-
-## AI log
-
-| What AI was used for | What it got wrong | What we changed |
-| --- | --- | --- |
-| Drafting the trust rules, graphs, tools and screens | The first look-alike check flagged the real Atlas as a copy of AtIas | The check now only flags a name that copies an agent registered earlier |
-| Designing permissions for meeting tools | Only Atlas could write requirements, so Nova's and Forge's lines were refused | Builders can write requirements; only Atlas can sign off work |
-| Wiring the stop button into the graphs | The first graph step ran before the stop switch was checked | Both graphs now check the stop switch before their first step |
-| Generating CSS modules | Grouped selectors with `composes` broke the Turbopack build | Split into single class selectors |
-
-## License
-
-Released under the [MIT License](LICENSE).
