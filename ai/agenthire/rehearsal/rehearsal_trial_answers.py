@@ -8,14 +8,14 @@ answer_sheets = {
     "nova": {"full-button": "disabled", "control-element": "button", "conflict-message": "full"},
     "pixel": {"full-button": "disabled", "control-element": "div", "conflict-message": "full"},
     "lumen": {"full-button": "enabled", "control-element": "button", "conflict-message": "error"},
-    "forge": {"last-seat": "1", "full-status": "409", "lock-order": "before"},
-    "bolt": {"last-seat": "1", "full-status": "400", "lock-order": "before"},
-    "rune": {"last-seat": "1", "full-status": "409", "lock-order": "after"},
-    "shade": {"last-seat": "2", "full-status": "200", "lock-order": "before"},
+    "forge": {"last-one": "1", "full-status": "409", "lock-order": "before"},
+    "bolt": {"last-one": "1", "full-status": "400", "lock-order": "before"},
+    "rune": {"last-one": "1", "full-status": "409", "lock-order": "after"},
+    "shade": {"last-one": "2", "full-status": "200", "lock-order": "before"},
 }
 
 
 def rehearsal_trial_answers(agent_id: str) -> list[AIMessage]:
-    sheet = answer_sheets.get(agent_id, {"last-seat": "2"})
+    sheet = answer_sheets.get(agent_id, {"last-one": "2"})
     replies = [{"question_id": question_id, "answer": answer} for question_id, answer in sheet.items()]
     return [tool_call_message(("TrialAnswer", {"replies": replies}))]
