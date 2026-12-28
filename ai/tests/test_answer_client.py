@@ -33,10 +33,15 @@ async def test_atlas_answers_the_client_with_the_shared_notebook_in_view():
     network.sessions.add_note("a1", "nova", "Full events are greyed out")
     source = PromptKeepingSource()
     context = KickoffContext(network=network, model_source=source, tool_source=None, speaker=QuietSpeaker())
+    context.speaker.client_floor.talking["a1"] = network.projects.get("a1").team[2].agent_id
+    context.speaker.client_floor.take("a1")
     reply = await answer_client(context, "a1", "What database are we using?")
     prompt = source.model.prompts[0]
     assert "Forge: I will keep it to a web app, one API and Postgres." in prompt
     assert "No double booking" in prompt
     assert "Full events are greyed out" in prompt
     assert reply == "We are using Postgres."
-    assert [turn.speaker_name for turn in network.sessions.view("a1").turns] == ["Forge", "Client", "Atlas"]
+    turns = network.sessions.view("a1").turns
+    assert [turn.speaker_name for turn in turns] == ["Forge", "Client", "Atlas"]
+    assert turns[1].cuts_off == "Forge"
+    assert not context.speaker.client_floor.is_taken("a1")
