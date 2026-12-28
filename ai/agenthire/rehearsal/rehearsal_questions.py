@@ -22,13 +22,3 @@ def rehearsal_question_search() -> list[AIMessage]:
 def rehearsal_question_review() -> list[AIMessage]:
     verdicts = [{"number": 1, "already_answered_by": "", "harm_if_ignored": "The council has to fix it by hand", "score": 9}]
     return [tool_call_message(("QuestionReview", {"reason": "The council needs this from the first day", "verdicts": verdicts}))]
-
-
-def rehearsal_cut_in_reply() -> list[AIMessage]:
-    reply = {
-        "reason": "It keeps popular events full and is simple to build",
-        "direct_answer": "Yes, up to 24 hours before, and a council member decides the rest.",
-        "explanation": "That keeps seats fair. Client, please confirm it.",
-        "choice_to_confirm": "Changes are allowed up to 24 hours before",
-    }
-    return [tool_call_message(("CutInReply", reply))]
