@@ -17,6 +17,7 @@ class RoomVoice:
         self.agent_id = agent_id
         self.cutting_off = ""
         self.started: dict[str, asyncio.Event] = {}
+        self.next_line: asyncio.Task | None = None
         self.tasks: set[asyncio.Task] = set()
 
     def hear_packet(self, packet: rtc.DataPacket) -> None:
@@ -25,7 +26,9 @@ class RoomVoice:
             if message.agent_id == self.agent_id:
                 if message.cuts_off:
                     self.started[message.cuts_off] = asyncio.Event()
-                self.keep(self.speak(message))
+                self.next_line = self.keep(self.speak(message))
+        if packet.topic == "client-speaking":
+            self.go_quiet()
         if packet.topic == "agent-speaking":
             notice = SpeakingNotice.model_validate_json(packet.data)
             if notice.agent_id in self.started:
@@ -50,7 +53,17 @@ class RoomVoice:
         self.cutting_off = ""
         self.keep(self.room.local_participant.publish_data(notice.model_dump_json(), topic="agent-speaking"))
 
-    def keep(self, work) -> None:
+    def go_quiet(self) -> None:
+        if self.next_line:
+            self.next_line.cancel()
+        self.session.interrupt(force=True)
+
+    async def quiet_everyone(self) -> None:
+        self.go_quiet()
+        await self.room.local_participant.publish_data("client", topic="client-speaking")
+
+    def keep(self, work) -> asyncio.Task:
         task = asyncio.create_task(work)
         self.tasks.add(task)
         task.add_done_callback(self.tasks.discard)
+        return task
