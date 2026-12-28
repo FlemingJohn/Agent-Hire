@@ -13,6 +13,7 @@ import { useCaptions } from "@/hooks/useCaptions";
 import { useHiringProgress } from "@/hooks/useHiringProgress";
 import { useSessionJoin } from "@/hooks/useSessionJoin";
 import { useSessionView } from "@/hooks/useSessionView";
+import { useStayAwake } from "@/hooks/useStayAwake";
 import { useStopSwitch } from "@/hooks/useStopSwitch";
 import styles from "@/styles/meeting/MeetingRoom.module.css";
 import type { SessionScreenProps } from "@/types/components/SessionScreenProps";
@@ -28,6 +29,7 @@ export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
   const [sidePanel, setSidePanel] = useState<SidePanelKind>("none");
   const captions = useCaptions(view?.turns, Boolean(join?.voice_enabled));
   const team = progress?.team ?? [];
+  useStayAwake(projectId, view !== null && !view.finished);
 
   if (!view) {
     return (
