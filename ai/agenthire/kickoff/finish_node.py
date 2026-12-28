@@ -18,4 +18,4 @@ async def finish_node(state: KickoffState, runtime: Runtime[KickoffContext]) -> 
         network.sessions.change(project_id, diagrams=checked)
     network.sessions.change(project_id, finished=True, speaking_agent_id="")
     network.projects.update(project_id, status=ProjectStatus.FINISHED)
-    return {"next_step": "end"}
+    return {"next_step": "write_lessons"}
