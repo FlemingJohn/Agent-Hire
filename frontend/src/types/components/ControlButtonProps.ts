@@ -3,7 +3,8 @@ import type { LucideIcon } from "lucide-react";
 export type ControlButtonProps = {
   shape: LucideIcon;
   label: string;
-  look?: "button" | "active" | "danger";
+  text?: string;
+  isActive?: boolean;
   isDisabled?: boolean;
   onClick: () => void;
 };
