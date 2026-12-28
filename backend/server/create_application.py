@@ -14,6 +14,7 @@ from server.application_state import ApplicationState
 from server.routers.agents_router import agents_router
 from server.routers.attacks_router import attacks_router
 from server.routers.briefs_router import briefs_router
+from server.routers.lessons_router import lessons_router
 from server.routers.projects_router import projects_router
 from server.routers.sessions_router import sessions_router
 from server.routers.status_router import status_router
@@ -45,7 +46,7 @@ def create_application(model_source: ModelSource, rehearsal: bool = False) -> Fa
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for router in [status_router, agents_router, briefs_router, projects_router, sessions_router, attacks_router]:
+    for router in [status_router, agents_router, lessons_router, briefs_router, projects_router, sessions_router, attacks_router]:
         application.include_router(router)
     application.mount("/mcp", tool_server.streamable_http_app())
     return application
