@@ -1,11 +1,11 @@
 from pydantic import BaseModel
 
-from agenthire.models.seat_booking_plan import SeatBookingPlan
+from agenthire.models.booking_plan import BookingPlan
 
 
 class WorkSubmission(BaseModel):
     project_id: str
     agent_id: str
     title: str
-    plan: SeatBookingPlan
+    plan: BookingPlan
     claims_done: bool
