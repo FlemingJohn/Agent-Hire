@@ -31,6 +31,7 @@ async def check_identities_node(state: HiringState, runtime: Runtime[NetworkAgen
                     role=job.role,
                     job_id=job.job_id,
                     status=CandidateStatus.APPLIED if identity.verified else CandidateStatus.REJECTED,
+                    skills=agent.skills[:3],
                     note=f"{', '.join(agent.skills[:2])} · {identity.reason}" if identity.verified else f"Rejected · {identity.reason}",
                 )
             )
