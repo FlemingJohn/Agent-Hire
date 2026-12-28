@@ -7,5 +7,5 @@ export function presenceOf(view: SessionView, captions: CaptionState, participan
   const isInCaption = captions.turn?.speaker_id === participantId;
   if (captions.isCatchingUp) return isInCaption ? "speaking" : "listening";
   if (view.finished || view.speaking_agent_id !== participantId) return "listening";
-  return isInCaption ? "speaking" : "thinking";
+  return isInCaption || participantId === "client" ? "speaking" : "thinking";
 }
