@@ -27,7 +27,8 @@ def rehearsal_question_review() -> list[AIMessage]:
 def rehearsal_cut_in_reply() -> list[AIMessage]:
     reply = {
         "reason": "It keeps popular events full and is simple to build",
-        "spoken": "Good point. I suggest the simplest rule that keeps seats fair, and I would like the client to confirm it. Then we carry on as planned.",
-        "choice_to_confirm": "Use the simplest rule that keeps seats fair",
+        "direct_answer": "Yes, up to 24 hours before, and a council member decides the rest.",
+        "explanation": "That keeps seats fair. Client, please confirm it.",
+        "choice_to_confirm": "Changes are allowed up to 24 hours before",
     }
     return [tool_call_message(("CutInReply", reply))]
