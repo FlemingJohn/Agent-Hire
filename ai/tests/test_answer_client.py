@@ -12,7 +12,7 @@ class PromptKeepingModel(ScriptedChatModel):
     prompts: list[str] = []
 
     async def _agenerate(self, messages, *args, **kwargs):
-        self.prompts.append(messages[0].text)
+        self.prompts.append(messages[-1].text)
         return await super()._agenerate(messages, *args, **kwargs)
 
 
@@ -36,7 +36,7 @@ async def test_atlas_answers_the_client_with_the_shared_notebook_in_view():
     reply = await answer_client(context, "a1", "What database are we using?")
     prompt = source.model.prompts[0]
     assert "Forge: I will keep it to a web app, one API and Postgres." in prompt
-    assert "- No double booking" in prompt
-    assert "- Full events are greyed out" in prompt
+    assert "No double booking" in prompt
+    assert "Full events are greyed out" in prompt
     assert reply == "We are using Postgres."
     assert [turn.speaker_name for turn in network.sessions.view("a1").turns] == ["Forge", "Client", "Atlas"]
