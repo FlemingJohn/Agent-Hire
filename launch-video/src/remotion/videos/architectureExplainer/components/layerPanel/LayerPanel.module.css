@@ -1,0 +1,40 @@
+.panel {
+  position: absolute;
+  top: var(--panel-top);
+  left: var(--panel-left);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--panel-width);
+  height: var(--panel-height);
+  padding: 20px;
+  border: 1px solid #d3d2ce;
+  border-radius: 8px;
+  background-color: #ffffff;
+  opacity: var(--panel-opacity);
+  transform: translateY(var(--panel-offset-y));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  margin-bottom: 4px;
+}
+
+.folder {
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: #191919;
+  color: #ffffff;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.tech {
+  color: #6b6a66;
+  font-size: 20px;
+  font-weight: 600;
+}
