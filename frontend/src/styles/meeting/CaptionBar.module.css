@@ -1,7 +1,8 @@
 .caption {
   display: flex;
+  align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: 4.25rem;
   padding: 0 var(--space-4);
 }
 
@@ -18,6 +19,17 @@
   margin-right: 0.5rem;
   color: var(--meeting-accent);
   font-weight: 600;
+}
+
+.cutIn {
+  margin-right: 0.5rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: #fdd663;
+  color: #202124;
+  font-size: var(--size-text-small);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @keyframes appear {
