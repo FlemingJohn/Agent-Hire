@@ -12,6 +12,27 @@ function getNormalizedWords(words: string[]): string[] {
   return DEFAULT_WORDS;
 }
 
+const LAST_WORD_HOLD_FRAMES = 600;
+
+function getBarRanges(
+  count: number,
+  wordStartFrames: number[],
+): { start: number; end: number }[] {
+  const ranges: { start: number; end: number }[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const start = wordStartFrames[index];
+    let end = start + LAST_WORD_HOLD_FRAMES;
+    if (index + 1 < count) {
+      end = wordStartFrames[index + 1];
+    }
+    ranges.push({ start, end });
+  }
+  if (ranges.length > 0) {
+    ranges[0].start = 0;
+  }
+  return ranges;
+}
+
 function getWordRanges(count: number): { start: number; end: number }[] {
   if (count === 1) {
     return [{ start: 0, end: WORD_PULSE_DURATION }];
@@ -74,10 +95,17 @@ function getFontSize(word: string): number {
   return 148;
 }
 
-export function useWordPulse(words: string[], textColor: string) {
+export function useWordPulse(
+  words: string[],
+  textColor: string,
+  wordStartFrames?: number[],
+) {
   const frame = useCurrentFrame();
   const safeWords = getNormalizedWords(words);
-  const ranges = getWordRanges(safeWords.length);
+  let ranges = getWordRanges(safeWords.length);
+  if (wordStartFrames && wordStartFrames.length >= safeWords.length) {
+    ranges = getBarRanges(safeWords.length, wordStartFrames);
+  }
 
   let activeIndex = safeWords.length - 1;
   for (let index = 0; index < ranges.length; index += 1) {
