@@ -7,6 +7,7 @@ from agenthire.kickoff.kickoff_context import KickoffContext
 from agenthire.kickoff.kickoff_plan import kickoff_plan
 from agenthire.kickoff.kickoff_state import KickoffState
 from agenthire.kickoff.meeting_briefing_for import meeting_briefing_for
+from agenthire.kickoff.say_line import say_line
 from agenthire.kickoff.speak_with_cut_in import speak_with_cut_in
 from agenthire.kickoff.spoken_reply import spoken_reply
 from agenthire.kickoff.step_prompt import step_prompt
@@ -33,12 +34,10 @@ async def take_step_node(state: KickoffState, runtime: Runtime[KickoffContext]) 
         network.sessions.change(project.project_id, speaking_agent_id="")
         return {"next_step": "take_step"}
     text = spoken_reply(result["messages"])
-    speaker = network.agents.get(agent_id)
     question = await choose_question(runtime.context, project.project_id, state["step_index"], agent_id, text) if text else None
     if question:
         await speak_with_cut_in(runtime.context, project.project_id, state["step_index"], agent_id, text, question)
     elif text:
-        network.sessions.add_turn(project.project_id, speaker.agent_id, speaker.name, text)
-        await runtime.context.speaker.say(project.project_id, speaker.agent_id, text)
+        await say_line(runtime.context, project.project_id, agent_id, text)
     following = state["step_index"] + 1
     return {"step_index": following, "next_step": "take_step" if following < len(plan) else "finish"}
