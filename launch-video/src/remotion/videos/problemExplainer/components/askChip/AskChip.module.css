@@ -1,0 +1,16 @@
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 0 16px;
+  border: 1px solid #191919;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #191919;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: var(--chip-opacity);
+  transform: translateY(var(--chip-offset-y));
+}
