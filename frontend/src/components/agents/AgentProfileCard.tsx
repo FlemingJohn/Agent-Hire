@@ -4,7 +4,7 @@ import { describeRole } from "@/lib/hiring/describeRole";
 import styles from "@/styles/agents/AgentsScreen.module.css";
 import type { AgentProfileCardProps } from "@/types/components/AgentProfileCardProps";
 
-export function AgentProfileCard({ profile }: AgentProfileCardProps) {
+export function AgentProfileCard({ profile, lessons }: AgentProfileCardProps) {
   return (
     <article id={profile.agent_id} className={profile.frozen ? styles.frozen : styles.card}>
       <div className={styles.cardTop}>
@@ -33,6 +33,14 @@ export function AgentProfileCard({ profile }: AgentProfileCardProps) {
         <dt>Public key</dt>
         <dd className={styles.key}>{profile.public_key}</dd>
       </dl>
+      {lessons.length > 0 && (
+        <section>
+          <h2 className={styles.notebookHeading}>Private notebook</h2>
+          <ul className={styles.lessons}>
+            {lessons.map((lesson) => <li key={lesson.learned_at}>{lesson.text}</li>)}
+          </ul>
+        </section>
+      )}
       {profile.flags.map((flag) => (
         <p key={flag} className={styles.flag}>Frozen: {flag}</p>
       ))}
