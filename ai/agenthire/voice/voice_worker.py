@@ -1,3 +1,5 @@
+import math
+
 from livekit.agents import NOT_GIVEN, Agent, AgentServer, AgentSession, JobContext, cli
 from livekit.plugins import gnani
 
@@ -8,7 +10,7 @@ from agenthire.voice.room_options_for import room_options_for
 from agenthire.voice.room_voice import RoomVoice
 from agenthire.voice.voice_assignment import VoiceAssignment
 
-server = AgentServer()
+server = AgentServer(load_threshold=math.inf)
 
 
 @server.rtc_session(agent_name="agenthire-voice")
