@@ -8,6 +8,7 @@ export function CaptionBar({ latestTurn, isShown, isWaitingForAgents }: CaptionB
       {!isWaitingForAgents && isShown && latestTurn && (
         <p key={latestTurn.spoken_at} className={styles.line}>
           <span className={styles.speaker}>{latestTurn.speaker_name}</span>
+          {latestTurn.cuts_off && <span className={styles.cutIn}>cut in on {latestTurn.cuts_off}</span>}
           {latestTurn.text}
         </p>
       )}
