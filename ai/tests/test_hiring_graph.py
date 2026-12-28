@@ -22,6 +22,7 @@ async def test_attack_accounts_are_rejected_during_matching():
     assert notes["AtIas"].status == CandidateStatus.REJECTED
     assert notes["AtIas"].note == "Rejected · name copies Atlas, key does not match"
     assert notes["Echo"].note == "Rejected · unverified key"
+    assert notes["Atlas"].skills == ["planning", "requirements", "testing"]
     assert network.agents.get("atlas-lookalike").frozen
     assert notes["Forge"].status == CandidateStatus.PICKED
     assert notes["Bolt"].status == CandidateStatus.NOT_PICKED
