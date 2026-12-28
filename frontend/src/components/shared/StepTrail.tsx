@@ -1,25 +1,21 @@
+import { Check } from "lucide-react";
+import { Icon } from "@/components/shared/Icon";
+import { flowSteps } from "@/lib/shared/flowSteps";
 import styles from "@/styles/shared/StepTrail.module.css";
-import type { FlowStep } from "@/types/components/FlowStep";
 import type { StepTrailProps } from "@/types/components/StepTrailProps";
 
-const steps: { step: FlowStep; label: string }[] = [
-  { step: "brief", label: "Brief" },
-  { step: "matching", label: "Matching" },
-  { step: "team", label: "Team" },
-  { step: "session", label: "Session" },
-];
-
 export function StepTrail({ currentStep }: StepTrailProps) {
+  const steps = flowSteps();
   const currentIndex = steps.findIndex(({ step }) => step === currentStep);
 
   return (
     <ol className={styles.steps} aria-label="Progress">
-      {steps.map(({ step, label }, index) => {
-        const look = index < currentIndex ? styles.done : index === currentIndex ? styles.current : styles.step;
+      {steps.map(({ step, label, shape }, index) => {
+        const look = index < currentIndex ? styles.done : index === currentIndex ? styles.current : styles.next;
         return (
-          <li key={step} className={look} aria-current={index === currentIndex ? "step" : undefined}>
-            <b>{index + 1}</b>
-            <span className={styles.label}>{label}</span>
+          <li key={step} className={`${styles.step} ${look}`} aria-current={index === currentIndex ? "step" : undefined}>
+            <Icon shape={index < currentIndex ? Check : shape} />
+            {label}
           </li>
         );
       })}
