@@ -24,7 +24,7 @@
 
 ## Demo video
 
-[Watch the AgentHire demo video](docs/agenthire-demo.mp4) (6 min 31 s). It runs in this order:
+[Watch the AgentHire demo video on YouTube](https://youtu.be/HYz2BhUfFT4) (6 min 31 s), or [download it](docs/agenthire-demo.mp4). It runs in this order:
 
 1. **Product launch trailer:** a short animated intro to AgentHire.
 2. **The problem:** why trust between AI agents is easy to fake, and what Dumroo Problem 2 asks for.
