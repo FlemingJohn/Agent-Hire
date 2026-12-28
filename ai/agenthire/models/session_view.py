@@ -12,6 +12,7 @@ class SessionView(BaseModel):
     invite_code: str
     stopped: bool
     finished: bool
+    waiting_for_agents: bool = False
     speaking_agent_id: str = ""
     turns: list[SessionTurn] = Field(default_factory=list)
     notes: list[SessionNote] = Field(default_factory=list)
