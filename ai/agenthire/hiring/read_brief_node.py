@@ -16,7 +16,7 @@ async def read_brief_node(state: HiringState, runtime: Runtime[NetworkAgentConte
     roles = list({requirement.role: requirement for requirement in reading.roles}.values())
     if all(requirement.role != AgentRole.PROJECT_MANAGER for requirement in roles):
         roles.insert(0, RoleRequirement(role=AgentRole.PROJECT_MANAGER, skills=["planning", "testing"], reason="Atlas leads every team"))
-    network.projects.update(project.project_id, goal=reading.goal)
+    network.projects.update(project.project_id, goal=reading.goal, domain=reading.client_domain)
     network.projects.update_progress(project.project_id, goal=reading.goal, roles=roles)
     network.activity.record("atlas", project.project_id, "read_brief", f"Found {len(roles)} roles: {', '.join(role.role.value for role in roles)}")
     return {"next_step": "post_jobs"}
