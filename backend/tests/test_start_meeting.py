@@ -5,6 +5,7 @@ from tests.wait_for_phase import wait_for_phase
 async def run_with_missing(client, monkeypatch, missing: list[str]) -> tuple[list[bool], list[dict]]:
     project_id = client.post("/briefs", data={"project_name": "Campus event sign-up app", "brief_text": "Students sign up for campus events from their phone."}).json()["project_id"]
     wait_for_phase(client, project_id, "waiting_for_approval")
+    client.post(f"/projects/{project_id}/approval", json={"approved": True})
     state = client.app.state.agenthire
     state.network.sessions.open(project_id, "Campus event sign-up app", "invite")
     waiting = []
