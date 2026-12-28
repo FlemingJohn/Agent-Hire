@@ -24,6 +24,10 @@
   padding: 0 var(--space-4) var(--space-2);
 }
 
+.footer {
+  background: var(--meeting-background);
+}
+
 .problem {
   padding: var(--space-2) var(--space-4);
   color: #f28b82;
@@ -37,7 +41,15 @@
     overflow: visible;
   }
 
+  .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding-top: var(--space-2);
+  }
+
   .body {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 }
