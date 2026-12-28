@@ -71,6 +71,18 @@
   white-space: nowrap;
 }
 
+.notebookHeading {
+  margin: 0;
+  font-size: var(--size-text-meta);
+  font-weight: 600;
+}
+
+.lessons {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.125rem;
+  font-size: var(--size-text-meta);
+}
+
 .flag {
   color: var(--color-warning);
   font-size: var(--size-text-meta);
