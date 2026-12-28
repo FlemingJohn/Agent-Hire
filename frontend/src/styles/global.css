@@ -13,6 +13,7 @@ body {
   color: var(--color-text);
   font: var(--size-text-body) / 1.6 var(--font-body);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -20,6 +21,10 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+b {
+  font-weight: 600;
 }
 
 button,
