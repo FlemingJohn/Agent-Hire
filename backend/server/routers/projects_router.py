@@ -1,11 +1,14 @@
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import StreamingResponse
 from langgraph.types import Command
 
 from agenthire.models.activity_record import ActivityRecord
 from agenthire.models.approval_decision import ApprovalDecision
 from agenthire.models.hiring_phase import HiringPhase
 from agenthire.models.hiring_progress import HiringProgress
+from server.awake_signal import awake_signal
 from server.is_paused import is_paused
+from server.is_working import is_working
 from server.run_hiring import run_hiring
 from server.run_kickoff import run_kickoff
 
@@ -36,6 +39,12 @@ async def decide_team(project_id: str, decision: ApprovalDecision, request: Requ
 @projects_router.get("/{project_id}/activity")
 def read_activity(project_id: str, request: Request) -> list[ActivityRecord]:
     return known_project(request, project_id).network.activity.for_project(project_id)
+
+
+@projects_router.get("/{project_id}/awake")
+def keep_awake(project_id: str, request: Request) -> StreamingResponse:
+    state = known_project(request, project_id)
+    return StreamingResponse(awake_signal(lambda: is_working(state, project_id)), media_type="text/plain")
 
 
 @projects_router.post("/{project_id}/stop")
