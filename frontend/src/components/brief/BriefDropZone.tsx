@@ -1,7 +1,8 @@
 "use client";
 
-import { Upload } from "lucide-react";
+import { FileText, Upload } from "lucide-react";
 import { useState, type DragEvent } from "react";
+import { Button } from "@/components/shared/Button";
 import { Icon } from "@/components/shared/Icon";
 import styles from "@/styles/brief/BriefScreen.module.css";
 import type { BriefDropZoneProps } from "@/types/components/BriefDropZoneProps";
@@ -15,6 +16,16 @@ export function BriefDropZone({ file, onChooseFile }: BriefDropZoneProps) {
     onChooseFile(event.dataTransfer.files[0] ?? null);
   };
 
+  if (file) {
+    return (
+      <div className={styles.chosenFile}>
+        <Icon shape={FileText} />
+        <b className={styles.dropLabel}>{file.name}</b>
+        <Button variant="quiet" label={`Remove ${file.name}`} onClick={() => onChooseFile(null)}>Remove</Button>
+      </div>
+    );
+  }
+
   return (
     <label
       className={isDragging ? styles.dragging : styles.dropZone}
@@ -26,7 +37,7 @@ export function BriefDropZone({ file, onChooseFile }: BriefDropZoneProps) {
       onDrop={handleDrop}
     >
       <Icon shape={Upload} />
-      <b className={styles.dropLabel}>{file ? file.name : "Drop your brief here, or choose a file"}</b>
+      <b className={styles.dropLabel}>Or drop a file here, or choose one</b>
       <small className={styles.dropHint}>PDF, Markdown or plain text</small>
       <input
         className={styles.hiddenInput}
