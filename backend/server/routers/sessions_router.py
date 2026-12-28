@@ -8,8 +8,8 @@ from agenthire.voice.create_session_room import create_session_room
 from agenthire.voice.dispatch_voice_agents import dispatch_voice_agents
 from server.invite_code_for import invite_code_for
 from server.join_details import join_details
-from server.run_kickoff import run_kickoff
 from server.session_join import SessionJoin
+from server.start_meeting import start_meeting
 
 sessions_router = APIRouter(tags=["sessions"])
 
@@ -27,10 +27,11 @@ async def start_session(project_id: str, request: Request) -> SessionJoin:
     invite_code = invite_code_for(project_id)
     state.network.sessions.open(project_id, project.name, invite_code)
     state.network.projects.update(project_id, status=ProjectStatus.IN_SESSION)
+    voice_agent_ids: list[str] = []
     if state.voice_enabled:
         room_name = await create_session_room(project_id)
-        await dispatch_voice_agents(state.network, project_id, room_name, invite_code)
-    state.run_in_background(run_kickoff(state, project_id, {"project_id": project_id, "step_index": 0, "next_step": "take_step"}))
+        voice_agent_ids = await dispatch_voice_agents(state.network, project_id, room_name, invite_code)
+    state.run_in_background(start_meeting(state, project_id, voice_agent_ids))
     return join_details(state, project_id, invite_code, "Client")
 
 
