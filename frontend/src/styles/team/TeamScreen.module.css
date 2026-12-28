@@ -1,10 +1,50 @@
-.doneNote {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: 500;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-4);
 }
 
-.profileLink {
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--line);
+  border-radius: var(--radius);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.name {
   color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-rule);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-text-secondary);
+  font-size: var(--size-text-meta);
+}
+
+.fact svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.next {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--color-soft);
 }
