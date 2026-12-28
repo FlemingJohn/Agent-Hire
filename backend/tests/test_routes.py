@@ -38,3 +38,7 @@ def test_each_attack_can_be_run_from_the_api(client):
 
 def test_status_says_when_replies_are_scripted(client):
     assert client.get("/status").json() == {"rehearsal": True, "voice_enabled": False}
+
+
+def test_notebooks_are_empty_before_the_first_project(client):
+    assert client.get("/lessons").json() == []
