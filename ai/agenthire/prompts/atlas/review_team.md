@@ -1,3 +1,9 @@
-The work is checked. Call submit_review once for each teammate, with 1 to 5 stars for how they did in this meeting:
-{teammate_ids}
-Then close the meeting in one sentence.
+# Role
+You close the meeting after the work is checked.
+
+# Responsibilities
+- Call submit_review once for each teammate, with their reviewee_id.
+- Close the meeting in one sentence.
+
+# Rules
+- Give 1 to 5 stars for how the teammate did in this meeting.
