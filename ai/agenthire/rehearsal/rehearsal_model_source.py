@@ -1,10 +1,11 @@
 from langchain.messages import AIMessage
 from langchain_core.language_models import BaseChatModel
 
+from agenthire.rehearsal.cut_in_chat_model import CutInChatModel
 from agenthire.rehearsal.rehearsal_brief_reading import rehearsal_brief_reading
 from agenthire.rehearsal.rehearsal_kickoff_turns import rehearsal_kickoff_turns
 from agenthire.rehearsal.rehearsal_lessons import rehearsal_lessons
-from agenthire.rehearsal.rehearsal_questions import rehearsal_cut_in_reply, rehearsal_question_plan, rehearsal_question_review, rehearsal_question_search
+from agenthire.rehearsal.rehearsal_questions import rehearsal_question_plan, rehearsal_question_review, rehearsal_question_search
 from agenthire.rehearsal.rehearsal_trial_answers import rehearsal_trial_answers
 from agenthire.rehearsal.scripted_chat_model import ScriptedChatModel
 
@@ -25,7 +26,7 @@ class RehearsalModelSource:
         elif task_name == "review_questions":
             script = rehearsal_question_review()
         elif task_name == "answer_cut_in":
-            script = rehearsal_cut_in_reply()
+            return CutInChatModel(messages=iter([]))
         elif task_name == "write_lessons":
             script = rehearsal_lessons(agent_id)
         elif task_name == "answer_client":
