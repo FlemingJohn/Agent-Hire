@@ -1,5 +1,4 @@
-from agenthire.kickoff.kickoff_plan import kickoff_plan
-from agenthire.kickoff.step_prompt import step_prompt
+from agenthire.kickoff.meeting_briefing_for import meeting_briefing_for
 from agenthire.seed.build_seeded_network import build_seeded_network
 from tests.hire_rehearsal_team import hire_rehearsal_team
 from tests.test_kickoff_graph import run_kickoff
@@ -24,9 +23,9 @@ async def test_an_agent_reads_only_its_own_notebook_on_the_next_project():
     await finish_a_project(network, "n1")
     await hire_rehearsal_team(network, "n2")
     network.sessions.open("n2", "Library room booking", "invite")
-    prompt = step_prompt(network, network.projects.get("n2"), kickoff_plan()[1], "forge")
-    assert "Lock the shared row" in prompt
-    assert "Agree on what done means" not in prompt
+    briefing = meeting_briefing_for(network, "n2", "forge").as_message()
+    assert "Lock the shared row" in briefing
+    assert "Agree on what done means" not in briefing
 
 
 async def test_the_same_lesson_is_not_written_twice():
