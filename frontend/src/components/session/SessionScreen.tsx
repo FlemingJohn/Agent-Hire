@@ -45,7 +45,7 @@ export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
           <SidePanel kind={sidePanel} view={view} team={team} activity={activity ?? []} onClose={() => setSidePanel("none")} />
         </div>
         <div>
-          <CaptionBar latestTurn={view.turns.at(-1)} isShown={areCaptionsShown} />
+          <CaptionBar latestTurn={view.turns.at(-1)} isShown={areCaptionsShown} isWaitingForAgents={view.waiting_for_agents && !view.stopped} />
           <ControlBar
             view={view}
             isVoiceEnabled={Boolean(join?.voice_enabled)}
