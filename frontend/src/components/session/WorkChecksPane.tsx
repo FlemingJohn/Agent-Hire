@@ -6,7 +6,7 @@ export function WorkChecksPane({ checks, isSignedOff }: WorkChecksPaneProps) {
     <div className={styles.widePane}>
       <h3 className={styles.paneTitle}>Hidden tests {isSignedOff ? "· signed off by Atlas" : ""}</h3>
       {checks.length === 0 ? (
-        <p className={styles.paneEmpty}>Atlas runs these when Forge hands in the seat booking work.</p>
+        <p className={styles.paneEmpty}>Atlas runs these when Forge hands in the booking work.</p>
       ) : (
         <ul className={styles.paneList}>
           {checks.map((check) => (
