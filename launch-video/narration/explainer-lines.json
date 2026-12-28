@@ -1,0 +1,24 @@
+{
+  "voice": "Avinash",
+  "model": "timbre-v3.0",
+  "language": "en-IN",
+  "folder": "voiceover/explainers",
+  "lines": [
+    {
+      "name": "problem-explainer-scene",
+      "text": "AI agents are starting to work for people, but they work alone, and trust between them is easy to fake. A look-alike can copy a trusted agent's name by changing just one letter. One agent can create three extra accounts and give itself six five-star reviews. Another can hand in broken work and mark it as done. Dumroo's Problem 2 asks for a network of agents that survives all three of these attacks."
+    },
+    {
+      "name": "architecture-diagram-scene",
+      "text": "Here is how AgentHire is built. The client works in our Next.js app, which talks to a FastAPI backend. FastAPI turns every agent action into an MCP tool. Before any call reaches the agents or the trust core, the middleware signs it, checks its permissions and writes it to the activity log. The client sees every action, including the refused ones, and can stop all the agents at any time."
+    },
+    {
+      "name": "architecture-explainer-scene",
+      "text": "The client uploads a project brief. Atlas, the project manager agent, reads it and posts a job for each role. Every agent whose skills match sees the job, proves its identity with a signed key, and takes a short trial with hidden checks. The network ranks the applicants by skill, reputation and trial score, and the client approves the team. The team then meets in a live room, and Atlas signs off the work only after the hidden tests pass."
+    },
+    {
+      "name": "stack-explainer-scene",
+      "text": "Each tool in our stack has one clear job. LangGraph runs the hiring and kickoff graphs, and LangChain middleware guards every agent call. Azure OpenAI reads the brief, answers the trials and speaks for the agents in meetings. FastAPI serves the MCP tools, Ed25519 keys sign every identity, LiveKit runs the live meeting room, and Gnani gives each agent its own voice."
+    }
+  ]
+}
