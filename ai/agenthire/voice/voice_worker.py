@@ -1,10 +1,8 @@
-import asyncio
-
 from livekit import rtc
-from livekit.agents import NOT_GIVEN, Agent, AgentServer, AgentSession, JobContext, UserInputTranscribedEvent, cli
+from livekit.agents import NOT_GIVEN, Agent, AgentServer, AgentSession, JobContext, cli
 from livekit.plugins import gnani
 
-from agenthire.voice.report_client_words import report_client_words
+from agenthire.voice.client_listener import ClientListener
 from agenthire.voice.speech_message import SpeechMessage
 from agenthire.voice.voice_assignment import VoiceAssignment
 
@@ -20,11 +18,18 @@ async def join_as_agent(context: JobContext) -> None:
     session = AgentSession(
         stt=gnani.STT(language="en-IN") if assignment.listens_to_client else NOT_GIVEN,
         tts=gnani.TTS(voice=assignment.voice, language="en-IN"),
+        turn_handling={
+            "turn_detection": "vad",
+            "endpointing": {"min_delay": 1.2},
+            "interruption": {"discard_audio_if_uninterruptible": False},
+        },
     )
-    await session.start(
-        agent=Agent(instructions=f"You are {assignment.name}. You only speak the lines the AgentHire network gives you."),
-        room=context.room,
-    )
+    instructions = f"You are {assignment.name}. You only speak the lines the AgentHire network gives you."
+    agent = Agent(instructions=instructions)
+    if assignment.listens_to_client:
+        agent = ClientListener(instructions, assignment.invite_code)
+        session.on("conversation_item_added", agent.hear_while_speaking)
+    await session.start(agent=agent, room=context.room)
 
     def speak_when_asked(packet: rtc.DataPacket) -> None:
         if packet.topic != "agent-speech":
@@ -33,13 +38,8 @@ async def join_as_agent(context: JobContext) -> None:
         if message.agent_id == assignment.agent_id:
             session.say(message.text, allow_interruptions=False)
 
-    def pass_on_client_words(event: UserInputTranscribedEvent) -> None:
-        if event.is_final and event.transcript.strip():
-            asyncio.create_task(report_client_words(assignment.invite_code, event.transcript))
-
     context.room.on("data_received", speak_when_asked)
-    if assignment.listens_to_client:
-        session.on("user_input_transcribed", pass_on_client_words)
+    await context.room.local_participant.set_attributes({"agent_id": assignment.agent_id, "ready": "yes"})
 
 
 if __name__ == "__main__":
