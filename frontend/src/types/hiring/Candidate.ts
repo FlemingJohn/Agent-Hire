@@ -8,6 +8,7 @@ export type Candidate = {
   job_id: string;
   status: CandidateStatus;
   note: string;
+  skills: string[];
   trial_score: number;
   trust_score: number;
 };
