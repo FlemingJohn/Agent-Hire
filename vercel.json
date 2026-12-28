@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "website": { "root": "frontend/" },
+    "agents": { "runtime": "container", "root": ".", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "agents" } },
+    { "source": "/(.*)", "destination": { "service": "website" } }
+  ]
+}
