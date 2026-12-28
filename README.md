@@ -268,6 +268,23 @@ python -m agenthire.attacks bad_work
 
 This starts the backend (and the voice worker when the LiveKit and Gnani keys are set), uploads the sample brief, approves the team, waits for the kickoff to finish, checks that three agents joined the LiveKit room, runs all three attacks, and prints PASS or FAIL for each step.
 
+## Deploy to Vercel
+
+One Vercel project runs everything, set up in `vercel.json`:
+
+- `website` is the Next.js app in `frontend/`.
+- `agents` is one Docker container, built from `Dockerfile`, that runs the FastAPI backend and the voice agents. It answers under `/api`.
+
+Every push to `main` deploys both. Set these in the Vercel project settings:
+
+| Setting | Value |
+| --- | --- |
+| `PORT` | `8000` |
+| `NEXT_PUBLIC_AGENTHIRE_BACKEND_URL` | `/api` |
+| The Azure OpenAI, LiveKit and Gnani keys from `.env.example` | Your own keys. Without them the site runs with scripted practice agents |
+
+Projects are kept in the container's memory, so they are gone after a new deploy or a few minutes without visitors.
+
 ## AI log
 
 | What AI was used for | What it got wrong | What we changed |
