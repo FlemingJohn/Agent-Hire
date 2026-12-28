@@ -1,0 +1,19 @@
+NOTE_POSITIONS = {
+    "C": 0,
+    "C#": 1,
+    "D": 2,
+    "D#": 3,
+    "E": 4,
+    "F": 5,
+    "F#": 6,
+    "G": 7,
+    "G#": 8,
+    "A": 9,
+    "A#": 10,
+    "B": 11,
+}
+
+
+def note_frequency(name: str, octave: int) -> float:
+    semitones_from_a4 = NOTE_POSITIONS[name] - 9 + (octave - 4) * 12
+    return 440.0 * 2 ** (semitones_from_a4 / 12)
