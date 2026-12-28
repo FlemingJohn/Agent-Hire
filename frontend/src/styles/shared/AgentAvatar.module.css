@@ -1,0 +1,31 @@
+.avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tick {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-good);
+  color: var(--color-surface);
+}
+
+.tick svg {
+  width: 0.625rem;
+  height: 0.625rem;
+  stroke-width: 4;
+}
