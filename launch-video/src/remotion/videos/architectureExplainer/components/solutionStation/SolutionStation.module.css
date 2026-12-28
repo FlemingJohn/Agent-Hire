@@ -1,0 +1,58 @@
+.station {
+  position: absolute;
+  top: var(--station-top);
+  left: var(--station-left);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--station-width);
+  opacity: var(--station-opacity);
+  transform: translateY(var(--station-offset-y));
+}
+
+.circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border: 2px solid #191919;
+  border-radius: 50%;
+  background-color: var(--circle-fill);
+  transform: scale(var(--circle-scale));
+  --line-icon-color: var(--circle-icon);
+}
+
+.number {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #191919;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #191919;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.name {
+  margin-top: 14px;
+  color: #191919;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.detail {
+  margin-top: 6px;
+  color: #6b6a66;
+  font-size: 18px;
+  white-space: nowrap;
+}
