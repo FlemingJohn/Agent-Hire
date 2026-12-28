@@ -9,6 +9,7 @@ export type SessionView = {
   invite_code: string;
   stopped: boolean;
   finished: boolean;
+  waiting_for_agents: boolean;
   speaking_agent_id: string;
   turns: SessionTurn[];
   notes: SessionNote[];
