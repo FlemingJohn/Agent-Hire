@@ -9,6 +9,7 @@ import { ParticipantStrip } from "@/components/meeting/ParticipantStrip";
 import { SidePanel } from "@/components/meeting/SidePanel";
 import { VoiceConnection } from "@/components/meeting/VoiceConnection";
 import { useActivity } from "@/hooks/useActivity";
+import { useCaptions } from "@/hooks/useCaptions";
 import { useHiringProgress } from "@/hooks/useHiringProgress";
 import { useSessionJoin } from "@/hooks/useSessionJoin";
 import { useSessionView } from "@/hooks/useSessionView";
@@ -25,6 +26,7 @@ export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
   const stopSwitch = useStopSwitch(projectId);
   const [areCaptionsShown, setAreCaptionsShown] = useState(true);
   const [sidePanel, setSidePanel] = useState<SidePanelKind>("none");
+  const captions = useCaptions(view?.turns, Boolean(join?.voice_enabled));
   const team = progress?.team ?? [];
 
   if (!view) {
@@ -41,11 +43,11 @@ export function SessionScreen({ projectId, inviteCode }: SessionScreenProps) {
         <MeetingTopBar view={view} />
         <div className={styles.body}>
           <MeetingStage view={view} isPanelOpen={sidePanel !== "none"} />
-          {sidePanel === "none" && <ParticipantStrip team={team} speakingAgentId={view.speaking_agent_id} isStopped={view.stopped} />}
+          {sidePanel === "none" && <ParticipantStrip team={team} view={view} captions={captions} />}
           <SidePanel kind={sidePanel} view={view} team={team} activity={activity ?? []} onClose={() => setSidePanel("none")} />
         </div>
-        <div>
-          <CaptionBar latestTurn={view.turns.at(-1)} isShown={areCaptionsShown} isWaitingForAgents={view.waiting_for_agents && !view.stopped} />
+        <div className={styles.footer}>
+          <CaptionBar latestTurn={captions.turn} isShown={areCaptionsShown} isWaitingForAgents={view.waiting_for_agents && !view.stopped} />
           <ControlBar
             view={view}
             isVoiceEnabled={Boolean(join?.voice_enabled)}
