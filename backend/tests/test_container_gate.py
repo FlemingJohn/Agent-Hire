@@ -11,7 +11,7 @@ async def nobody(_: ContainerIdentity) -> None:
 
 def gate() -> ContainerGate:
     mine = ContainerIdentity(container_id="mine", deployment_id="", started_at=2)
-    return ContainerGate(PlainTextResponse("hello"), ContainerElection(mine, nobody, lambda: None, first_meetings=1, pause_seconds=0), "/api/container")
+    return ContainerGate(PlainTextResponse("hello"), ContainerElection(mine, nobody, lambda: None, lambda: False, first_meetings=1, pause_seconds=0), "/api/container")
 
 
 async def test_container_in_charge_answers():
