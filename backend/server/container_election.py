@@ -9,8 +9,9 @@ MeetOthers = Callable[[ContainerIdentity], Awaitable[ContainerIdentity | None]]
 
 
 class ContainerElection:
-    def __init__(self, identity: ContainerIdentity, meet_others: MeetOthers, leave: Callable[[], None], first_meetings: int = 8, pause_seconds: float = 0.2, later_pause_seconds: float = 3, quiet_after_seconds: float = 10) -> None:
-        self.identity = identity
+    def __init__(self, identity: ContainerIdentity, meet_others: MeetOthers, leave: Callable[[], None], holds_projects: Callable[[], bool], first_meetings: int = 8, pause_seconds: float = 0.2, later_pause_seconds: float = 3, quiet_after_seconds: float = 10) -> None:
+        self.first_identity = identity
+        self.holds_projects = holds_projects
         self.meet_others = meet_others
         self.leave = leave
         self.first_meetings = first_meetings
@@ -21,6 +22,10 @@ class ContainerElection:
         self.has_stepped_down = False
         self.decided = asyncio.Event()
         self.task: asyncio.Task | None = None
+
+    @property
+    def identity(self) -> ContainerIdentity:
+        return self.first_identity.model_copy(update={"holds_projects": self.holds_projects()})
 
     def note_visit(self) -> None:
         self.last_visit_at = time.monotonic()
